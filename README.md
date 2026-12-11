@@ -9,8 +9,10 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -e '.[dev,docs]'
 cp config.example.toml config.toml
 # Edit config.toml to match the MDR directory and TLS certificate paths.
-.venv/bin/mdr-fastmcp --config config.toml
+scripts/run-server.ksh --config config.toml
 ```
+
+The launcher runs the server from the repository root. It reports configuration, indexing, file counts, and the listener address to standard error, with a heartbeat every 15 seconds during long startup phases. Press Ctrl-C to stop it; startup interruption exits with status 130 without a traceback, and Uvicorn shuts down a running listener gracefully.
 
 The example instance listens on `192.168.1.160:8446` with TLS. Connect an MCP client to `https://starlord.perdl.com:8446/mcp` when that hostname resolves to this server and its certificate is valid. The server indexes on startup and exposes `reindex_mdrs` for later changes.
 

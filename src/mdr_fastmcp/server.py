@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sqlite3
+import sys
+import threading
+import time
 from contextlib import closing
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote
@@ -16,6 +20,40 @@ from starlette.responses import PlainTextResponse, Response
 from .config import AppConfig, load_config
 from .db import open_db
 from .indexer import sync_directory
+
+
+class StartupProgress:
+    """Report startup phases and a heartbeat while the index is loading."""
+
+    def __init__(self, heartbeat_seconds: float = 15):
+        self.started = time.monotonic()
+        self.heartbeat_seconds = heartbeat_seconds
+        self.phase = "starting"
+        self.lock = threading.Lock()
+        self.stopped = threading.Event()
+        self.thread = threading.Thread(target=self._heartbeat, daemon=True)
+
+    def __enter__(self) -> StartupProgress:
+        self.thread.start()
+        return self
+
+    def __exit__(self, _exc_type: object, _exc_value: object, _traceback: object) -> None:
+        self.stopped.set()
+        self.thread.join()
+
+    def report(self, message: str) -> None:
+        with self.lock:
+            self.phase = message
+            print(f"[startup +{time.monotonic() - self.started:.0f}s] {message}", file=sys.stderr, flush=True)
+
+    def _heartbeat(self) -> None:
+        while not self.stopped.wait(self.heartbeat_seconds):
+            with self.lock:
+                print(
+                    f"[startup +{time.monotonic() - self.started:.0f}s] Still working: {self.phase}",
+                    file=sys.stderr,
+                    flush=True,
+                )
 
 
 def citation_url(cfg: AppConfig, rel_path: str, section_id: int) -> str:
@@ -177,22 +215,42 @@ def build_mcp(cfg: AppConfig) -> FastMCP:
     return mcp
 
 
-def main() -> None:
+def main() -> int:
     parser = argparse.ArgumentParser(description="Serve ISO 20022 MDRs over MCP")
     parser.add_argument("--config", default=None, help="TOML config path (overrides MDR_CONFIG)")
     args = parser.parse_args()
-    cfg = load_config(args.config)
-    sync_directory(cfg)
-    mcp = build_mcp(cfg)
-    app = mcp.http_app(path=cfg.server.mcp_path)
-    ssl_args = {}
-    if cfg.server.tls is not None:
-        ssl_args = {
-            "ssl_certfile": str(cfg.server.tls.certfile),
-            "ssl_keyfile": str(cfg.server.tls.keyfile),
-        }
-    uvicorn.run(app, host=cfg.server.host, port=cfg.server.port, **ssl_args)
+    try:
+        with StartupProgress() as progress:
+            selected = args.config or os.environ.get("MDR_CONFIG", "config.toml")
+            progress.report(f"Reading configuration {selected}")
+            cfg = load_config(args.config)
+            progress.report(f"Scanning and indexing MDR Markdown under {cfg.mdr.mdr_dir}")
+            counts = sync_directory(cfg)
+            total_files = counts["total_files"]
+            progress.report(
+                f"Index ready: {total_files} file{'s' if total_files != 1 else ''}; "
+                f"{counts['updated']} updated; {counts['deleted']} deleted"
+            )
+            mcp = build_mcp(cfg)
+            app = mcp.http_app(path=cfg.server.mcp_path)
+            scheme = "HTTPS" if cfg.server.tls is not None else "HTTP"
+            progress.report(
+                f"Starting {scheme} listener on "
+                f"{cfg.server.host}:{cfg.server.port}{cfg.server.mcp_path}"
+            )
+        ssl_args = {}
+        if cfg.server.tls is not None:
+            ssl_args = {
+                "ssl_certfile": str(cfg.server.tls.certfile),
+                "ssl_keyfile": str(cfg.server.tls.keyfile),
+            }
+        uvicorn.run(app, host=cfg.server.host, port=cfg.server.port, **ssl_args)
+    except KeyboardInterrupt:
+        print("Interrupted; MCP server stopped.", file=sys.stderr, flush=True)
+        return 130
+    print("MCP server stopped.", file=sys.stderr, flush=True)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

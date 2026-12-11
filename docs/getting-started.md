@@ -13,10 +13,12 @@ Edit `config.toml`: set `mdr_dir` to the directory of MarkItDown-converted `.md`
 Start the server:
 
 ```bash
-.venv/bin/mdr-fastmcp --config config.toml
+scripts/run-server.ksh --config config.toml
 ```
 
 Startup scans the Markdown tree and indexes new or changed files. Later, call `reindex_mdrs` to synchronize changes. The example binds `192.168.1.160:8446` with direct TLS. Configure the MCP client URL as `https://starlord.perdl.com:8446/mcp` when DNS and the certificate match this host. `MDR_CONFIG=/path/to/config.toml` also selects a config file; `--config` takes precedence.
+
+The launcher changes to the repository root and runs the Python module in `.venv`. Startup messages on standard error show the current phase, elapsed time, index file counts, and the listener address. During a long startup phase, a heartbeat appears every 15 seconds. Uvicorn reports when the listener is accepting connections. Press Ctrl-C to stop: an interruption during startup exits with status 130 without a traceback, while a running listener receives Uvicorn's graceful shutdown.
 
 For local verification, run:
 
