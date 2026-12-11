@@ -14,9 +14,11 @@ dependencies = ["fastmcp>=4,<5", "uvicorn[standard]>=0.30.0"]
 [project.optional-dependencies]
 docs = ["zensical>=0.1.6"]
 dev = ["pytest>=8.0.0", "pytest-asyncio>=0.23.0", "httpx>=0.27"]
+convert = ["mammoth>=1.13.1,<2", "markitdown>=0.1.10,<0.2", "openai>=3.67.0,<4"]
 
 [project.scripts]
 mdr-fastmcp = "mdr_fastmcp.server:main"
+mdr-docx-to-md = "mdr_fastmcp.docx_to_markdown:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

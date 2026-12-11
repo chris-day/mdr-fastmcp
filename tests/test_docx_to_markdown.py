@@ -1,0 +1,138 @@
+"""Integration coverage for the DOCX image and HTML conversion path."""
+
+import base64
+import zipfile
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from mdr_fastmcp.docx_to_markdown import convert_docx_to_markdown, main
+
+
+_PNG = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4"
+    "//8/AwAI/AL+Xn9sAAAAAElFTkSuQmCC"
+)
+
+
+def _docx(path: Path, *, images: int) -> None:
+    image_run = """<w:p><w:r><w:drawing><wp:inline>
+      <wp:extent cx="914400" cy="914400"/>
+      <wp:docPr id="1" name="Picture"/>
+      <a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+      <pic:pic><pic:nvPicPr><pic:cNvPr id="1" name="image.png"/><pic:cNvPicPr/></pic:nvPicPr>
+      <pic:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+      <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="914400" cy="914400"/></a:xfrm>
+      <a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>
+      </a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>"""
+    document = (
+        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
+        'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" '
+        'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+        'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" '
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+        '<w:body><w:p><w:r><w:t>Example document</w:t></w:r></w:p>'
+        + image_run * images
+        + "</w:body></w:document>"
+    )
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr(
+            "[Content_Types].xml",
+            '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+            '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+            '<Default Extension="xml" ContentType="application/xml"/>'
+            '<Default Extension="png" ContentType="image/png"/>'
+            '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+            "</Types>",
+        )
+        archive.writestr(
+            "_rels/.rels",
+            '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+            "</Relationships>",
+        )
+        archive.writestr("word/document.xml", document)
+        archive.writestr(
+            "word/_rels/document.xml.rels",
+            '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.png"/>'
+            "</Relationships>",
+        )
+        archive.writestr("word/media/image1.png", _PNG)
+
+
+class FakeVision:
+    def __init__(self, replies):
+        self.replies = iter(replies)
+
+    def convert(self, path):
+        assert Path(path).read_bytes() == _PNG
+        return SimpleNamespace(text_content=next(self.replies))
+
+
+def test_diagram_and_skipped_image(tmp_path):
+    source = tmp_path / "source.docx"
+    output = tmp_path / "out" / "source.md"
+    _docx(source, images=2)
+    vision = FakeVision(
+        [
+            "# Description:\n```plantuml\n@startuml\nAlice -> Bob: hello\n@enduml\n```",
+            "# Description:\nSKIP",
+        ]
+    )
+
+    convert_docx_to_markdown(source, output, md_vision=vision)
+
+    markdown = output.read_text()
+    assert "Example document" in markdown
+    assert markdown.count("```plantuml") == 1
+    assert "Alice -> Bob: hello" in markdown
+    assert "# Description:" not in markdown
+    assert "MDRPLANTUML" not in markdown
+
+
+def test_invalid_vision_reply_does_not_write_output(tmp_path):
+    source = tmp_path / "source.docx"
+    output = tmp_path / "source.md"
+    _docx(source, images=1)
+
+    with pytest.raises(ValueError, match="neither SKIP nor a PlantUML block"):
+        convert_docx_to_markdown(
+            source, output, md_vision=FakeVision(["# Description:\nunclear"])
+        )
+    assert not output.exists()
+
+
+def test_text_only_docx_needs_no_api_key(tmp_path, monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    source = tmp_path / "input_docs" / "plain.docx"
+    source.parent.mkdir()
+    _docx(source, images=0)
+
+    main(["--input-dir", str(source.parent), "--output-dir", str(tmp_path / "out")])
+
+    assert (tmp_path / "out" / "plain.md").read_text().strip() == "Example document"
+
+
+def test_single_file_cli_can_skip_images_without_api_key(tmp_path, monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    source = tmp_path / "source.docx"
+    output = tmp_path / "result.md"
+    _docx(source, images=1)
+
+    main([str(source), "--output", str(output), "--skip-images"])
+
+    assert output.read_text().strip() == "Example document"
+
+
+def test_image_conversion_requires_api_key(tmp_path, monkeypatch, capsys):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    source = tmp_path / "source.docx"
+    _docx(source, images=1)
+
+    with pytest.raises(SystemExit) as exit_info:
+        main([str(source), "--output", str(tmp_path / "result.md")])
+
+    assert exit_info.value.code == 1
+    assert "OPENAI_API_KEY is required" in capsys.readouterr().err

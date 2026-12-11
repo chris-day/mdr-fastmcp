@@ -18,4 +18,28 @@ The example instance listens on `192.168.1.160:8446` with TLS. Connect an MCP cl
 
 Run local checks with `.venv/bin/pytest` and `.venv/bin/zensical build --clean`. See the [documentation](docs/index.md) for configuration, tools, and query syntax.
 
+## Convert DOCX to Markdown
+
+Install the converter into the existing virtual environment:
+
+```bash
+.venv/bin/python -m pip install -e '.[convert]'
+```
+
+Put `.docx` files in `input_docs/`, set `OPENAI_API_KEY`, then run:
+
+```bash
+.venv/bin/mdr-docx-to-md
+```
+
+Markdown files are written to `output_md/`. You can also convert one file and choose its output path:
+
+```bash
+.venv/bin/mdr-docx-to-md document.docx --output document.md
+```
+
+Use `--output-dir` and `--model` to change the defaults. The default model is `gpt-4o`; it must support image input. Set `OPENAI_BASE_URL` if you use an OpenAI-compatible service. Each PNG or JPEG image is sent to the model to identify diagrams. Diagrams become fenced PlantUML blocks, while images classified as `SKIP` are removed. Unsupported image types and unrecognized model replies stop conversion with an error.
+
+An API key is required when converting images. Text-only documents work without one. To remove all images without calling an API, run `.venv/bin/mdr-docx-to-md --skip-images`. The full CLI reference is available with `.venv/bin/mdr-docx-to-md --help`.
+
 TLS encrypts connections; it does not restrict who can call MCP tools. Restrict the endpoint to trusted clients or put it behind an authentication gateway before exposing it publicly.
