@@ -6,6 +6,7 @@ import argparse
 import io
 import os
 import re
+import sys
 import tempfile
 import uuid
 from pathlib import Path
@@ -16,22 +17,51 @@ PLANTUML_PROMPT = """Analyze this image.
 - If it is NOT a diagram (e.g., a company logo, decorative icon, or photo), output ONLY the word: SKIP
 """
 
-_PLANTUML_BLOCK = re.compile(
-    r"```plantuml\s*\n@startuml\b[\s\S]*?\n@enduml\s*\n?```",
-    re.IGNORECASE,
+_PLANTUML_BODY = re.compile(
+    r"(?im)^[ \t]*@startuml\b[^\n]*\n[\s\S]*?^[ \t]*@enduml\b",
 )
+_PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+_METAFILE_MIME_TYPES = {"image/x-emf", "image/emf", "image/x-wmf", "image/wmf"}
 
 
-def _diagram_block(description: str, source: Path) -> str:
+def _rasterize_metafile(data: bytes, mime_type: str, docx_path: Path) -> bytes:
+    """Render an EMF or WMF into PNG bytes for the vision model."""
+    from metafile_render import MetafileError, render_metafile
+
+    try:
+        result = render_metafile(data, output_format="png")
+    except MetafileError as exc:
+        raise ValueError(f"Could not render {mime_type} image in {docx_path}: {exc}") from exc
+    if not result.data.startswith(_PNG_SIGNATURE):
+        raise ValueError(f"Metafile renderer did not produce PNG for {docx_path}")
+    if result.partial:
+        codes = ", ".join(item.code for item in result.diagnostics)
+        print(
+            f"Warning: partial {mime_type} rendering in {docx_path}"
+            + (f" ({codes})" if codes else ""),
+            file=sys.stderr,
+        )
+    return result.data
+
+
+def _diagram_block(description: str, source: Path, image_number: int, mime_type: str) -> str:
     """Return the fenced diagram, or an empty string for an explicit SKIP."""
     # MarkItDown prefixes the model reply with '# Description:'.
     reply = description.split("# Description:", 1)[-1].strip()
-    if reply == "SKIP":
+    if re.fullmatch(r"SKIP\.?", reply, re.IGNORECASE):
         return ""
-    block = _PLANTUML_BLOCK.search(reply)
-    if block is None:
-        raise ValueError(f"Image in {source} produced neither SKIP nor a PlantUML block")
-    return block.group(0)
+    body = _PLANTUML_BODY.search(reply)
+    if body is None:
+        excerpt = repr(reply[:300]) + ("..." if len(reply) > 300 else "")
+        raise ValueError(
+            f"Image {image_number} ({mime_type}) in {source} produced neither "
+            f"SKIP nor a PlantUML block; model reply: {excerpt}"
+        )
+    lines = body.group(0).strip().splitlines()
+    lines[0] = lines[0].lstrip()
+    lines[-1] = lines[-1].lstrip()
+    plantuml = "\n".join(lines)
+    return f"```plantuml\n{plantuml}\n```"
 
 
 def convert_docx_to_markdown(
@@ -58,7 +88,7 @@ def convert_docx_to_markdown(
             return {"alt": token}
 
         mime_type = image.content_type.lower()
-        if mime_type not in {"image/png", "image/jpeg"}:
+        if mime_type not in {"image/png", "image/jpeg", *_METAFILE_MIME_TYPES}:
             raise ValueError(f"Unsupported image type {mime_type!r} in {docx_path}")
         if md_vision is None:
             from openai import OpenAI
@@ -72,13 +102,21 @@ def convert_docx_to_markdown(
                 llm_client=OpenAI(), llm_model=model, llm_prompt=PLANTUML_PROMPT
             )
 
-        suffix = ".jpg" if mime_type == "image/jpeg" else ".png"
-        with image.open() as image_stream, tempfile.NamedTemporaryFile(suffix=suffix) as temp:
-            temp.write(image_stream.read())
-            temp.flush()
-            description = md_vision.convert(temp.name).text_content
+        with image.open() as image_stream:
+            image_bytes = image_stream.read()
+        if mime_type in _METAFILE_MIME_TYPES:
+            image_bytes = _rasterize_metafile(image_bytes, mime_type, docx_path)
+            suffix = ".png"
+        else:
+            suffix = ".jpg" if mime_type == "image/jpeg" else ".png"
+        with tempfile.TemporaryDirectory(prefix="mdr-image-") as temp_dir:
+            image_path = Path(temp_dir) / f"image{suffix}"
+            image_path.write_bytes(image_bytes)
+            description = md_vision.convert(str(image_path)).text_content
 
-        blocks[token] = _diagram_block(description, docx_path)
+        blocks[token] = _diagram_block(
+            description, docx_path, len(blocks) + 1, mime_type
+        )
         return {"alt": token}
 
     with docx_path.open("rb") as docx_file:

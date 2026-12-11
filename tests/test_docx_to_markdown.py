@@ -6,6 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+import metafile_render
 
 from mdr_fastmcp.docx_to_markdown import convert_docx_to_markdown, main
 
@@ -16,7 +17,7 @@ _PNG = base64.b64decode(
 )
 
 
-def _docx(path: Path, *, images: int) -> None:
+def _docx(path: Path, *, images: int, image_type: str = "png", image_data: bytes = _PNG) -> None:
     image_run = """<w:p><w:r><w:drawing><wp:inline>
       <wp:extent cx="914400" cy="914400"/>
       <wp:docPr id="1" name="Picture"/>
@@ -36,15 +37,18 @@ def _docx(path: Path, *, images: int) -> None:
         + image_run * images
         + "</w:body></w:document>"
     )
+    image_content_type = (
+        f"image/x-{image_type}" if image_type in {"emf", "wmf"} else "image/png"
+    )
     with zipfile.ZipFile(path, "w") as archive:
         archive.writestr(
             "[Content_Types].xml",
             '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
             '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
             '<Default Extension="xml" ContentType="application/xml"/>'
-            '<Default Extension="png" ContentType="image/png"/>'
-            '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
-            "</Types>",
+            + f'<Default Extension="{image_type}" ContentType="{image_content_type}"/>'
+            + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+            + "</Types>",
         )
         archive.writestr(
             "_rels/.rels",
@@ -56,10 +60,10 @@ def _docx(path: Path, *, images: int) -> None:
         archive.writestr(
             "word/_rels/document.xml.rels",
             '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
-            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.png"/>'
+            f'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.{image_type}"/>'
             "</Relationships>",
         )
-        archive.writestr("word/media/image1.png", _PNG)
+        archive.writestr(f"word/media/image1.{image_type}", image_data)
 
 
 class FakeVision:
@@ -97,11 +101,31 @@ def test_invalid_vision_reply_does_not_write_output(tmp_path):
     output = tmp_path / "source.md"
     _docx(source, images=1)
 
-    with pytest.raises(ValueError, match="neither SKIP nor a PlantUML block"):
+    with pytest.raises(ValueError, match=r"Image 1 \(image/png\).*model reply: 'unclear'"):
         convert_docx_to_markdown(
             source, output, md_vision=FakeVision(["# Description:\nunclear"])
         )
     assert not output.exists()
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
+        "# Description:\n@startuml\nA -> B\n@enduml",
+        "# Description:\n```\n  @startuml\nA -> B\n  @enduml\n```",
+        "# Description:\n```plantuml\n@startuml\nA -> B\n@enduml\n```",
+    ],
+)
+def test_plantuml_reply_layouts(tmp_path, reply):
+    source = tmp_path / "source.docx"
+    output = tmp_path / "source.md"
+    _docx(source, images=1)
+
+    convert_docx_to_markdown(source, output, md_vision=FakeVision([reply]))
+
+    markdown = output.read_text()
+    assert "```plantuml\n@startuml\nA -> B\n" in markdown
+    assert "@enduml\n```" in markdown
 
 
 def test_text_only_docx_needs_no_api_key(tmp_path, monkeypatch):
@@ -115,15 +139,45 @@ def test_text_only_docx_needs_no_api_key(tmp_path, monkeypatch):
     assert (tmp_path / "out" / "plain.md").read_text().strip() == "Example document"
 
 
-def test_single_file_cli_can_skip_images_without_api_key(tmp_path, monkeypatch):
+@pytest.mark.parametrize("image_type", ["png", "emf", "wmf"])
+def test_single_file_cli_can_skip_images_without_api_key(tmp_path, monkeypatch, image_type):
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     source = tmp_path / "source.docx"
     output = tmp_path / "result.md"
-    _docx(source, images=1)
+    _docx(source, images=1, image_type=image_type)
 
     main([str(source), "--output", str(output), "--skip-images"])
 
     assert output.read_text().strip() == "Example document"
+
+
+@pytest.mark.parametrize("image_type", ["emf", "wmf"])
+def test_metafile_is_rendered_before_vision(tmp_path, monkeypatch, image_type):
+    source = tmp_path / "source.docx"
+    output = tmp_path / "source.md"
+    _docx(source, images=1, image_type=image_type, image_data=b"metafile bytes")
+
+    def fake_render(data, *, output_format):
+        assert data == b"metafile bytes"
+        assert output_format == "png"
+        return SimpleNamespace(data=_PNG, partial=False, diagnostics=[])
+
+    monkeypatch.setattr(metafile_render, "render_metafile", fake_render)
+    vision = FakeVision(["# Description:\n```plantuml\n@startuml\nA -> B\n@enduml\n```"])
+
+    convert_docx_to_markdown(source, output, md_vision=vision)
+
+    assert "A -> B" in output.read_text()
+
+
+def test_invalid_metafile_stops_without_output(tmp_path):
+    source = tmp_path / "source.docx"
+    output = tmp_path / "source.md"
+    _docx(source, images=1, image_type="wmf", image_data=b"invalid metafile")
+
+    with pytest.raises(ValueError, match="Could not render image/x-wmf"):
+        convert_docx_to_markdown(source, output, md_vision=FakeVision([]))
+    assert not output.exists()
 
 
 def test_image_conversion_requires_api_key(tmp_path, monkeypatch, capsys):
