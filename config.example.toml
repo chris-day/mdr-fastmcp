@@ -1,0 +1,20 @@
+[mdr]
+mdr_dir = "/var/software/gitrepos/MDR/markdown"
+allowed_roots = ["/var/software/gitrepos/MDR/markdown"]
+db_path = "data/iso20022_mdr.db"
+source_revision = "iso20022-mdr-part1-20261211"
+
+[server]
+host = "192.168.1.160"
+port = 8446
+mcp_path = "/mcp"
+citation_base_url = "https://starlord.perdl.com:8446"
+
+[server.tls]
+certfile = "/var/abinitio/abinitio-app-hub/config/ssl/nginx-bundle.crt"
+keyfile = "/var/abinitio/abinitio-app-hub/config/ssl/perdl-nopassphrase.key"
+
+[retrieval]
+mode = "keyword"
+default_limit = 8
+max_chunk_chars = 12000

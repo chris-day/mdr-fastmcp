@@ -1,0 +1,13 @@
+[project]
+site_name = "mdr-fastmcp Documentation"
+site_description = "SQLite FTS5-backed FastMCP server for ISO 20022 MDR Part 1 documents"
+site_url = "https://mdr-fastmcp.perdl.com"
+docs_dir = "docs"
+site_dir = "site"
+nav = [
+  { "Home" = "index.md" },
+  { "Getting Started" = "getting-started.md" },
+  { "Configuration" = "configuration.md" },
+  { "Tools Reference" = "tools-reference.md" },
+  { "FTS5 Search Guide" = "search-guide.md" },
+]
