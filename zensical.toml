@@ -7,6 +7,7 @@ site_dir = "site"
 nav = [
   { "Home" = "index.md" },
   { "Getting Started" = "getting-started.md" },
+  { "DOCX Conversion" = "docx-conversion.md" },
   { "Configuration" = "configuration.md" },
   { "Tools Reference" = "tools-reference.md" },
   { "FTS5 Search Guide" = "search-guide.md" },

@@ -44,4 +44,6 @@ An API key is required for images without a curated override. Text-only document
 
 The Cash Deposit and Cash Withdrawal role illustrations in the Cash Deposit or Withdrawal Request MDR have reviewed PlantUML overrides keyed to their exact image hashes. This preserves those two diagrams on subsequent conversions even if the vision model would classify the pictograms as decorative.
 
+See [DOCX conversion](docs/docx-conversion.md) for the image-type inventory of the known MDR documents and the server indexing step.
+
 TLS encrypts connections; it does not restrict who can call MCP tools. Restrict the endpoint to trusted clients or put it behind an authentication gateway before exposing it publicly.
