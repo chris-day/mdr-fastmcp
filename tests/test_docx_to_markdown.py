@@ -134,6 +134,20 @@ def test_plantuml_reply_layouts(tmp_path, reply):
     assert "@enduml\n```" in markdown
 
 
+@pytest.mark.parametrize(
+    "reply",
+    ["SKIP", "# Description:\n```\nSKIP\n```", "```text\nskip\n```"],
+)
+def test_skip_reply_layouts(tmp_path, reply):
+    source = tmp_path / "source.docx"
+    output = tmp_path / "source.md"
+    _docx(source, images=1)
+
+    convert_docx_to_markdown(source, output, md_vision=FakeVision([reply]))
+
+    assert output.read_text().strip() == "Example document"
+
+
 def test_text_only_docx_needs_no_api_key(tmp_path, monkeypatch):
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     source = tmp_path / "input_docs" / "plain.docx"

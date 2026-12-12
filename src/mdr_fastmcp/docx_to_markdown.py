@@ -129,6 +129,9 @@ def _diagram_block(description: str, source: Path, image_number: int, mime_type:
     """Return the fenced diagram, or an empty string for an explicit SKIP."""
     # MarkItDown prefixes the model reply with '# Description:'.
     reply = description.split("# Description:", 1)[-1].strip()
+    fence = re.fullmatch(r"```[^\n]*\n(?P<body>[\s\S]*?)\n?```", reply)
+    if fence is not None:
+        reply = fence.group("body").strip()
     if re.fullmatch(r"SKIP\.?", reply, re.IGNORECASE):
         return ""
     body = _PLANTUML_BODY.search(reply)
