@@ -37,7 +37,7 @@ async def test_all_tools_and_citation_route(cfg: AppConfig) -> None:
         section = (await client.call_tool("read_section", {"section_id": 1})).data
         assert section["content"].startswith("# Payment guide")
         assert (await client.call_tool("read_mdr", {"rel_path": "Payments/a b.md"})).data == file.read_text()
-        assert (await client.call_tool("reindex_mdrs", {})).data["updated"] == 0
+        assert "reindex_mdrs" not in {tool.name for tool in await client.list_tools()}
 
     app = mcp.http_app(path=cfg.server.mcp_path)
     transport = httpx.ASGITransport(app=app)
@@ -97,6 +97,22 @@ def test_startup_report_and_graceful_listener_return(
     assert "Starting HTTP listener on 127.0.0.1:8446/mcp" in output
     assert "MCP server stopped." in output
     assert calls[0][1]["port"] == 8446
+
+
+def test_startup_heartbeat_can_be_disabled(capsys: pytest.CaptureFixture[str]) -> None:
+    with entry.StartupProgress(heartbeat_seconds=None) as progress:
+        progress.report("Indexing")
+        assert progress.thread is None
+    output = capsys.readouterr().err
+    assert "Indexing" in output
+    assert "Still working" not in output
+
+
+def test_startup_heartbeat_reports_current_phase(capsys: pytest.CaptureFixture[str]) -> None:
+    with entry.StartupProgress(heartbeat_seconds=0.01) as progress:
+        progress.report("Indexing")
+        time.sleep(0.05)
+    assert "Still working: Indexing" in capsys.readouterr().err
 
 
 def test_ksh_launcher_stops_cleanly_on_sigint(tmp_path: Path) -> None:

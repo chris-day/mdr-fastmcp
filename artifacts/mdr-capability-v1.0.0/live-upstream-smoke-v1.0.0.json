@@ -1,0 +1,33 @@
+{
+  "timestamp_utc": "2026-12-12T11:50:40.444926+00:00",
+  "endpoint": "local HTTP MCP",
+  "tools": [
+    "compare_diagram_narrative",
+    "get_diagram",
+    "get_diagram_provenance",
+    "get_inventory_summary",
+    "get_original_diagram",
+    "list_diagrams",
+    "list_mdrs",
+    "parse_diagram",
+    "read_mdr",
+    "read_section",
+    "resolve_section",
+    "search_diagrams",
+    "search_mdr",
+    "validate_diagram"
+  ],
+  "snapshot_id": "b152a324c9c4132ff4c153157facb5abb4fabf9b89604230a9e67564649895d2",
+  "total_documents": 65,
+  "total_diagrams": 1124,
+  "sample_diagram_id": "mdr:diagram:v2:affc44efd9334c3689fb49ac3bb34a90",
+  "sample_revision": "e98d59e619f89c40335ce4b1d96631c0b4169371d45c64a6a876863a87eade97",
+  "sample_parse_status": "PARTIAL",
+  "sample_syntax_status": "VALID",
+  "sample_original_status": "UNAVAILABLE",
+  "sample_provenance_snapshot_matches": true,
+  "sample_section_resolved": true,
+  "search_total": 1124,
+  "pagination_distinct": true,
+  "status": "PASS"
+}

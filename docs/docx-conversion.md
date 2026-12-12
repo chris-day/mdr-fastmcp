@@ -10,7 +10,7 @@ export OPENAI_API_KEY=your-key
 .venv/bin/mdr-docx-to-md /path/to/document.docx --output-dir /path/to/markdown
 ```
 
-Without a source argument, the command converts the `.docx` files in `input_docs/` and writes to `output_md/`. Use `--model` to select another vision-capable model, or `--skip-images` to remove images without calling an API. To make converted files searchable through the server, write them inside the configured `mdr.mdr_dir` and `mdr.allowed_roots`, then call `reindex_mdrs` or restart the server. The server returns PlantUML as Markdown code blocks; visual rendering depends on the viewer.
+Without a source argument, the command converts the `.docx` files in `input_docs/` and writes to `output_md/`. Use `--model` to select another vision-capable model, or `--skip-images` to remove images without calling an API. To make converted files searchable through the server, write them inside the configured `mdr.mdr_dir` and `mdr.allowed_roots`, then run `.venv/bin/python -m mdr_fastmcp.admin --config config.toml` or restart the server. The server returns PlantUML as Markdown code blocks; visual rendering depends on the viewer.
 
 ## Image types in the MDR corpus
 

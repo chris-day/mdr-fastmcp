@@ -12,9 +12,9 @@ cp config.example.toml config.toml
 scripts/run-server.ksh --config config.toml
 ```
 
-The launcher runs the server from the repository root. It reports configuration, indexing, file counts, and the listener address to standard error, with a heartbeat every 15 seconds during long startup phases. Press Ctrl-C to stop it; startup interruption exits with status 130 without a traceback, and Uvicorn shuts down a running listener gracefully.
+The launcher runs the server from the repository root. It reports configuration, indexing, file counts, and the listener address to standard error, with a heartbeat every 30 seconds during long startup phases by default. Set `server.startup_heartbeat_seconds = "never"` to disable the heartbeat. Press Ctrl-C to stop it; startup interruption exits with status 130 without a traceback, and Uvicorn shuts down a running listener gracefully.
 
-The example instance listens on `192.168.1.160:8446` with TLS. Connect an MCP client to `https://starlord.perdl.com:8446/mcp` when that hostname resolves to this server and its certificate is valid. The server indexes on startup and exposes `reindex_mdrs` for later changes.
+The example instance listens on `192.168.1.160:8446` with TLS. Connect an MCP client to `https://starlord.perdl.com:8446/mcp` when that hostname resolves to this server and its certificate is valid. The server indexes on startup. For later changes, run the local `mdr-reindex --config config.toml` maintenance command. See the [native capability release](docs/mdr-capability-release-v1.0.0.md) for diagram inventory and persistent IDs.
 
 Run local checks with `.venv/bin/pytest` and `.venv/bin/zensical build --clean`. See the [documentation](docs/index.md) for configuration, tools, and query syntax.
 

@@ -11,6 +11,7 @@ Copy `config.example.toml` to `config.toml` and edit it. The server selects the 
 | `server.host`, `server.port` | Bind address and port. The example uses `192.168.1.160:8446`. |
 | `server.mcp_path` | MCP HTTP endpoint path, `/mcp` in the example. |
 | `server.citation_base_url` | Public origin for citation URLs, `https://starlord.perdl.com:8446` in the example. |
+| `server.startup_heartbeat_seconds` | Optional interval in seconds for startup progress heartbeats. Defaults to `30`; set to `"never"` to disable periodic heartbeats. Startup phase reports still appear. |
 | `server.tls.certfile`, `server.tls.keyfile` | Optional TLS certificate and key paths. When omitted, Uvicorn serves plain HTTP. |
 | `retrieval.mode` | Only `keyword` is supported. |
 | `retrieval.default_limit` | Default search result count. |

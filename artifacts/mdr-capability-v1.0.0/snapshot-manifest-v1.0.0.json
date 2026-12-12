@@ -1,0 +1,267 @@
+{
+  "snapshot_id": "b152a324c9c4132ff4c153157facb5abb4fabf9b89604230a9e67564649895d2",
+  "source_revision": "iso20022-mdr-part1-20261211",
+  "documents": [
+    {
+      "rel_path": "Guarantees_Final_MDR_Part1_March2013.md",
+      "sha256": "3dda43ce1955dbdad8297347c28c3f05a2cc978245728d4c614e173e37634807"
+    },
+    {
+      "rel_path": "ISO20022_MDR1_Benchmark_Reporting_v1.md",
+      "sha256": "6adbe18fcd92676f5bcf4c73a03cb537deb2125c6efa9461068be9dd7876da7e"
+    },
+    {
+      "rel_path": "ISO20022_MDRPART1_FactoringServices_2015_04_24.md",
+      "sha256": "5fd7ab59eb15770b32a2147aa0f96d4d4118dd4d511dbbb3a7ab9461acb39d2a"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_ATICA_v5_March2026_v2_1.md",
+      "sha256": "257de8b46551ec24e4143c2093c8a0cf606e39dc845cd5bebcf753389f9ec86e"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_ATMInterfaceAndManagement_2025_2026_v2.md",
+      "sha256": "1f0f83e867b2af00222e8c35706121f88dd82838d1f297ac679cbf3bdecb122d"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_AccountSwitching_2025_2026_v2.md",
+      "sha256": "19fa65b8f1125672bc55c9aa5fd228bb083bdcdbc0f53f7176bb0da4f0aaf8c0"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_AuthoritiesFinancialInvestigations_2023_2024_v2.md",
+      "sha256": "cfd2ad181e36576fa91b57fc5ed99e750477ed7175940fd585af187fd010b895"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_BankAccountManagement_2025_2026_v2.md",
+      "sha256": "be3dd3220fe128690a026c2a2b8479def3dc6c627ac56e020145e2c6124706e8"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_BankServicesBilling_2023_2024_v2.md",
+      "sha256": "f61893c8191061c5738b02fb76dae1ec1a477a95b253aa2af206f464e8523c49"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_BankToCustomerCashManagement_2025_2026_v2.md",
+      "sha256": "980eec0035184132ab2a51ca4d682555a9d36dcc3ef0e594304388181aed0d41"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_BuyerProtection_v1.md",
+      "sha256": "fdabde14a7b0bb5eb783676e8784c6a117823e3c7498780a340e1a1eb96c4131"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CAPE_caaa_2025_2026_v2.md",
+      "sha256": "504fb47fd875dacb0028d5f339ed88d49aa4f317942d7d0f4371ef6bcb8b6f78"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CAPE_casp_2025_2026_v2.md",
+      "sha256": "8c5c1454bc65fc0b350e956b45d8f4c7c95d8197ff106112a9e1be1271964da8"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CAPE_catm_2025_2026_v2.md",
+      "sha256": "637125a37018d6c7a248e167858307af2a317af33348fe7c6e8dfc0cea9aaffe"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CCPSupervisoryReporting_2025_2026_v2.md",
+      "sha256": "1b2bad32ffc2eb02d02ea403b4c287a0e0868e629e2d824e091cec1c0bb38399"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CSDRBuyInReporting_2024_2025_v2.md",
+      "sha256": "6444bd9534866ffa0ea72aeb31eb421bc09ed470a76e0c8088aea4a6d25d5dfc"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CashDepositOrWithdrawalRequest_v1.md",
+      "sha256": "63f7fe5dc7067074f6d70e71c90ac9c60a3f56c069d1d078d59d8e96090466e3"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CashManagement_2024_2025_v2.md",
+      "sha256": "aaf19f11c621b92ab4ceebb1f5bee3705f9f9be3cd84b06176fcb3102886e2c1"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CentralCounterPartySecuritiesClearing_Maintenance_2025_2026_v2.md",
+      "sha256": "16bf073fb07de82b67f45c57773e9c23cd9d9e4f2e874ad334cdfd3e3ad03581"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_ChargesManagement_2024_2025_v2.md",
+      "sha256": "d1b17ea814a6dee43b5983d56592ef5795ff2449fda4e34d2bec8c0842667889"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_ChequesManagement_2023_2024_v2.md",
+      "sha256": "8fd3bd92c303610218ff559347dd95de8271bd60bdef449cd0c0698a68966d78"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_ConsolidatedTapeProviderDataReporting_v1.md",
+      "sha256": "7560f785b1ce8467474c4447e6a756f50dbf8864aa98e935260c2ab3dd42f8f2"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CorporateActions_2025_2026_v2.md",
+      "sha256": "6a10eb6d8d7261d16adfe51c1de6801b92f75e6d3dae50a9e6a164ce7ca83f1d"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CreditorPaymentActivationRequest_2025_2026_v2_1.md",
+      "sha256": "3b6428706c96bd3c8130f06f49d93392b61f3ad99abd784ade3aa6d955db7796"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CrossBorderTransactionsCurrencyControlReporting_2023_2024_v2.md",
+      "sha256": "1dd2a9729ae1ee85092f72646fdd9b2117b1b0c61129e2dd8588863881ff7fd6"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_ESAP_Metadata_Reporting_v2.md",
+      "sha256": "3f06fb9f41ef0cb2ba55eafb55fc40f5d5a1d589fc5f9dbdbbb7bf6d3b1e36a7"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_ExceptionsAndInvestigationsModernisation_2025_2026_v2.md",
+      "sha256": "15fae922b647d9c52d7e12845ca7512894ef8cc212154da0fce345c22093bc52"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_ExceptionsAndInvestigations_2025_2026_v2.md",
+      "sha256": "2a455e95e062a6e84f7530bb932c2f05275cf66f8b4e050f98434b1a9c66fb49"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_FITRR_TradeRepositoryReporting_May2024_v2.md",
+      "sha256": "d057f81351614e1578aef356d7e833982513cb2d8d3dcca4dbcca569acdb96ec"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_FITRR_TransactionAndFinancialInstrumentsDataReporting_FastTrackMaintenance2025_v2.md",
+      "sha256": "0cf5f43e3c3fd0d1e8ae538b9ce77f8feef9c178ea33a5941e5a5b58f2ec9180"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_FXPostTradeConfirmation_2024_2025_v2.md",
+      "sha256": "448da3ec721535fb53cdddb11558f456ebfabd3a49e21d02146787b2e430340b"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_FXPostTradeTradeCapture_2024_2025_v2.md",
+      "sha256": "b0b2443ea6be99c4887218faf8fa95edf437a39578ba3826d346843cfc4404ad"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_GeneralMeeting_2025_2026_v2.md",
+      "sha256": "bd4b50f383a3a540d676518cb6a9840fff2242b81f7d9f822de14ccd26c9a622"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_InvestmentFunds_2025_2026_v2.md",
+      "sha256": "93c725b925481b9414cd98633ce65a5af6b08d263b1f4c9d88fa09df8ddcfcc2"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_InvoiceTaxReport_v1.md",
+      "sha256": "5b4882948de228da6973c6f570b87399c58dd268139987a0f66db1dd2550a295"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_IssuersAgentsCommunication_2025_2026_v2.md",
+      "sha256": "319dd2747b75d55702764a944fa1517a6b5daa6f93d12f5d0eb153bcb44c80f4"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_MMSR_Maintenance_2017_v1.md",
+      "sha256": "346bbceab3c16c2eb3b3974414a841472b9ca1a4b3c64d80305abb6daa7364ac"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_MarketClaims_2025_2026_v2.md",
+      "sha256": "c2bfafff411497b34a9c1b21079347c8e4886d236c06d0fd8720ba0a2498bcbe"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_MultilateralSettlement_2023_2024_v2.md",
+      "sha256": "28b612e95c78ff325c45531ba1ed3be209ac038991af750d89e254467956e60b"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_NotificationOfCorrespondence_v1.md",
+      "sha256": "d63bcce684312c2b74e09faf127bb1787d5ea1f05b8c94b88857849cf4981ec5"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_NotificationToReceive_2025_2026_v2.md",
+      "sha256": "618210fcf6100537e132ccc8ea9df14477774dcf288fa4a7ac9088167ee9cbb1"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_Order_Book_Data_Reporting_Aug2023_v2.md",
+      "sha256": "2619086e2b1c87bce2cf23cef4e4a090d4769f919b7bb7e39eed3f3716efeb80"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_PaymentTracking_2025_2026_v2.md",
+      "sha256": "a2f70c427a02da76cb9d2ea3ac1cb0620e9fce2b641ee1dd291463485dccf29d"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_PaymentsClearingAndSettlement_2025_2026_v2.md",
+      "sha256": "3a5d28f199cd3d84de42b057c75e4a3227f6bf52fc6354ee515a6f16763130e5"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_PaymentsInitiation_2025_2026_v2.md",
+      "sha256": "a2c745ef4fd2a23517e16cbb1003690b4ed759777454f5e6bee473098b4f1248"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_PaymentsMandates_2023_2024_v2.md",
+      "sha256": "c3abadee3bcaa0dbd98c3413963f5d511b23e184c25e691c57dd10c9b502e2d0"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_PostTradeForeignExchange_2025_2026_v2.md",
+      "sha256": "f80e0b66413f1b9fb7390390777fe0e24d42bffe003941e63f8944fd72b81a2f"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_PostTradeMatching_2024_2025_v2.md",
+      "sha256": "2388cc4a9b525cf06e09839ef9505706bb177c6b0856216a6a7ac6bb99fa68e6"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_RequestToPayService_2023_2024_v2.md",
+      "sha256": "fc4142dcd6f368976782a59b9226484edc85d7dc131262e99001a079fcac7d35"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_SSI_v1.md",
+      "sha256": "c78ab65940115e65da106d44645eed172efebcbd4999ddd82b5537e2032bfd19"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_SecuritiesMarketsRegulatoryReporting_SettlementFails_v4.md",
+      "sha256": "8f54d61efd4235eb299ffa0f99db2291c90a0868e2c9b8ed4f8d5e3f2c5aa9ba"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_SecuritiesMarketsRegulatoryReporting_v2.md",
+      "sha256": "f8e786b6703e05e9f3672842a23c050bab9f76eacffa6c748b87d9913e705735"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_SettlementAndReconciliation_2021_2022.md",
+      "sha256": "569f1a7e8b4a17d011f4c47286d53b6a4c194a138e664944ddd043e3eee8b789"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_SettlementAndReconciliation_2025_2026_v2.md",
+      "sha256": "2471c0431b119198a20ac892eeff0e597ad95ec81a307ce10fc051911790f17e"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_ShareholderIdentificationDisclosure_2023_2024_v2.md",
+      "sha256": "ce83c005372769f27bdaed973d7b6d592a4391c67a8ee8ed8ab305513e12902e"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_StandAloneRemittanceAdvice_2025_2026_v2.md",
+      "sha256": "80f9f5db6347287390eee132d8e23db67471d312314337df803754941ca38c53"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_T2_T2S_Consolidation_Calendar_RefData_v3.md",
+      "sha256": "3156b1522296431ee6a4bfa9683933366e37f32a7613c33384592604c93383dc"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_TransparencyOfHoldings_2016_2017_v3.md",
+      "sha256": "7dacdaaed88109dc78e2ea381e65f1e4160c387aea6406c290fd327be3236fe9"
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_TripartyCollateralManagement_v1.md",
+      "sha256": "7ba82fd9d1e32cd9e98a94d1cd95e696f832d77cdbb14ea485bf59b1d443566b"
+    },
+    {
+      "rel_path": "ISO20022_MUG_ATICA_v5_Feb2026_v2.md",
+      "sha256": "aedef9dab7f5df8cb548183df9dfe1fb97022728b8578af02598bf7e10e8dcdb"
+    },
+    {
+      "rel_path": "ISO20022_SecuritiesFinancingTransactionRegulatoryReporting_MDRPart1_v1.md",
+      "sha256": "7056f5f64686c688522fab0338d16cafb33ab4ae38ec0e9d1b53894449d4b45c"
+    },
+    {
+      "rel_path": "InvoiceFinancingRequest_MDR_Part1_October_2007.md",
+      "sha256": "fd31d06ffd6b72de6246c798fe391e073fc7ca86f1bb27953f5969cfe4ae07ef"
+    },
+    {
+      "rel_path": "MDR_Part1_TradeServicesManagement_Maintenance_2014_2015.md",
+      "sha256": "31327dfe155d0868485c0682c884ec4b0df1064d26db688ff27a8eb3cb4802f9"
+    },
+    {
+      "rel_path": "Total_Portfolio_Valuation_Statement_Reporting_MRD_Part1_October_2011.md",
+      "sha256": "72c7634af63b2e53a071cf81746da70fa70a53d4b930ab9d3a0d6b20b16f60c0"
+    },
+    {
+      "rel_path": "iso20022_mdrpart1_collateralmanagement_2021_2022.md",
+      "sha256": "c00c815b1248c0d17a96a2a5b213137bae8b79e5ec5d38b71688eeaeb47735ef"
+    }
+  ],
+  "complete": true
+}

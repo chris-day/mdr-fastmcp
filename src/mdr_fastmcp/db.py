@@ -40,6 +40,36 @@ def _create_schema(conn: sqlite3.Connection) -> None:
             mtime_ns INTEGER NOT NULL,
             size INTEGER NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS identity_registry (
+            kind TEXT NOT NULL, logical_id TEXT PRIMARY KEY, rel_path TEXT NOT NULL,
+            parent_id TEXT, heading_path TEXT, content_sha256 TEXT NOT NULL,
+            revision TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'CURRENT'
+        );
+        CREATE INDEX IF NOT EXISTS identity_lookup ON identity_registry(kind, rel_path, status);
+        CREATE TABLE IF NOT EXISTS mdr_documents (
+            document_id TEXT PRIMARY KEY, rel_path TEXT UNIQUE NOT NULL,
+            title TEXT NOT NULL, content_sha256 TEXT NOT NULL, publication_release TEXT,
+            source_revision TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS mdr_section_identity (
+            row_id INTEGER PRIMARY KEY, section_id TEXT NOT NULL,
+            FOREIGN KEY(row_id) REFERENCES mdr_sections(id)
+        );
+        CREATE TABLE IF NOT EXISTS mdr_diagrams (
+            diagram_id TEXT PRIMARY KEY, diagram_revision TEXT NOT NULL,
+            document_id TEXT NOT NULL, section_id TEXT NOT NULL,
+            section_row_id INTEGER NOT NULL, rel_path TEXT NOT NULL,
+            heading_path TEXT NOT NULL, block_ordinal INTEGER NOT NULL,
+            line_start INTEGER NOT NULL, line_end INTEGER NOT NULL,
+            raw_plantuml TEXT NOT NULL, plantuml_sha256 TEXT NOT NULL,
+            diagnostic TEXT, publication_release TEXT, source_revision TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS diagram_document ON mdr_diagrams(document_id, section_id);
+        CREATE TABLE IF NOT EXISTS index_state (
+            singleton INTEGER PRIMARY KEY CHECK(singleton=1), snapshot_id TEXT NOT NULL,
+            generation INTEGER NOT NULL, extraction_version TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS row_sequence (singleton INTEGER PRIMARY KEY CHECK(singleton=1), last_id INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS mdr_sections (
             id INTEGER PRIMARY KEY,
             rel_path TEXT NOT NULL,

@@ -4,42 +4,55 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sqlite3
 import sys
 import threading
 import time
 from contextlib import closing
 from pathlib import Path, PurePosixPath
+from typing import Annotated
 from urllib.parse import quote
 
 import uvicorn
 from fastmcp import FastMCP
+from pydantic import Field
 from starlette.requests import Request
 from starlette.responses import PlainTextResponse, Response
 
 from .config import AppConfig, load_config
 from .db import open_db
 from .indexer import sync_directory
+from . import diagrams
 
 
 class StartupProgress:
     """Report startup phases and a heartbeat while the index is loading."""
 
-    def __init__(self, heartbeat_seconds: float = 15):
+    def __init__(self, heartbeat_seconds: float | None = 30):
         self.started = time.monotonic()
         self.heartbeat_seconds = heartbeat_seconds
         self.phase = "starting"
         self.lock = threading.Lock()
         self.stopped = threading.Event()
-        self.thread = threading.Thread(target=self._heartbeat, daemon=True)
+        self.thread: threading.Thread | None = None
 
     def __enter__(self) -> StartupProgress:
-        self.thread.start()
+        self.start_heartbeat(self.heartbeat_seconds)
         return self
 
     def __exit__(self, _exc_type: object, _exc_value: object, _traceback: object) -> None:
         self.stopped.set()
-        self.thread.join()
+        if self.thread is not None:
+            self.thread.join()
+
+    def start_heartbeat(self, seconds: float | None) -> None:
+        """Start periodic reporting once the configuration has been loaded."""
+        if seconds is None:
+            return
+        self.heartbeat_seconds = seconds
+        self.thread = threading.Thread(target=self._heartbeat, daemon=True)
+        self.thread.start()
 
     def report(self, message: str) -> None:
         with self.lock:
@@ -47,6 +60,7 @@ class StartupProgress:
             print(f"[startup +{time.monotonic() - self.started:.0f}s] {message}", file=sys.stderr, flush=True)
 
     def _heartbeat(self) -> None:
+        assert self.heartbeat_seconds is not None
         while not self.stopped.wait(self.heartbeat_seconds):
             with self.lock:
                 print(
@@ -94,7 +108,8 @@ def build_mcp(cfg: AppConfig) -> FastMCP:
         """List indexed MDR files, optionally filtered by first directory name."""
         with closing(open_db(cfg.mdr.db_path)) as conn:
             rows = conn.execute(
-                "SELECT s.rel_path, s.doc_title, s.msg_ids FROM mdr_sections s "
+                "SELECT s.rel_path, s.doc_title, s.msg_ids, d.document_id FROM mdr_sections s "
+                "JOIN mdr_documents d ON d.rel_path=s.rel_path "
                 "WHERE s.id = (SELECT MIN(id) FROM mdr_sections WHERE rel_path = s.rel_path) "
                 "ORDER BY s.rel_path"
             ).fetchall()
@@ -104,6 +119,8 @@ def build_mcp(cfg: AppConfig) -> FastMCP:
                 "rel_path": row["rel_path"],
                 "doc_title": row["doc_title"],
                 "msg_ids": row["msg_ids"],
+                "msg_ids_scope": "DOCUMENT",
+                "document_id": row["document_id"],
                 "source_revision": cfg.mdr.source_revision,
             }
             for row in rows
@@ -123,10 +140,12 @@ def build_mcp(cfg: AppConfig) -> FastMCP:
             raise ValueError("limit must be positive")
         count = min(count, 100)
         sql = (
-            "SELECT s.id AS section_id, s.rel_path, s.doc_title, s.msg_ids, s.heading_path, "
+            "SELECT s.id AS section_id, i.section_id AS persistent_section_id, "
+            "s.rel_path, s.doc_title, s.msg_ids, s.heading_path, "
             "snippet(mdr_fts, 3, '[', ']', '…', 32) AS snippet, "
             "bm25(mdr_fts, 5.0, 8.0, 3.0, 1.0) AS rank "
             "FROM mdr_fts JOIN mdr_sections s ON s.id = mdr_fts.rowid "
+            "LEFT JOIN mdr_section_identity i ON i.row_id=s.id "
             "WHERE mdr_fts MATCH ?"
         )
         params: list[str | int] = [query]
@@ -149,6 +168,7 @@ def build_mcp(cfg: AppConfig) -> FastMCP:
         return [
             {
                 **dict(row),
+                "msg_ids_scope": "DOCUMENT",
                 "source_revision": cfg.mdr.source_revision,
                 "citation_url": citation_url(cfg, row["rel_path"], row["section_id"]),
             }
@@ -160,6 +180,8 @@ def build_mcp(cfg: AppConfig) -> FastMCP:
         """Read a complete indexed Markdown section by its current section ID."""
         with closing(open_db(cfg.mdr.db_path)) as conn:
             row = _section(conn, section_id)
+            identity = conn.execute("SELECT section_id FROM mdr_section_identity WHERE row_id=?", (section_id,)).fetchone()
+            snapshot_id = diagrams.snapshot(conn)
         if row is None:
             return f"Section {section_id} not found"
         return {
@@ -167,6 +189,9 @@ def build_mcp(cfg: AppConfig) -> FastMCP:
             "rel_path": row["rel_path"],
             "doc_title": row["doc_title"],
             "msg_ids": row["msg_ids"],
+            "msg_ids_scope": "DOCUMENT",
+            "persistent_section_id": identity[0] if identity else None,
+            "snapshot_id": snapshot_id,
             "heading_path": row["heading_path"],
             "content": row["content"],
             "source_revision": cfg.mdr.source_revision,
@@ -182,9 +207,126 @@ def build_mcp(cfg: AppConfig) -> FastMCP:
             return str(exc)
 
     @mcp.tool
-    async def reindex_mdrs() -> dict[str, int]:
-        """Synchronize changed, added, and removed Markdown files into the index."""
-        return sync_directory(cfg)
+    async def list_diagrams(document_id: str | None = None, section_id: str | None = None,
+                            domain: str | None = None, diagram_type: str | None = None,
+                            cursor: str | None = None, limit: Annotated[int, Field(ge=1, le=200)] = 50,
+                            snapshot_id: str | None = None) -> dict:
+        """List indexed PlantUML evidence with stable IDs and snapshot-bound cursor pagination (limit 1–200)."""
+        with closing(open_db(cfg.mdr.db_path)) as conn:
+            return diagrams.list_diagrams(conn, document_id=document_id, section_id=section_id,
+                                          domain=domain, diagram_type=diagram_type, cursor=cursor,
+                                          limit=limit, snapshot_id=snapshot_id)
+
+    @mcp.tool
+    async def search_diagrams(query: str, participant: str | None = None, message: str | None = None,
+                              diagram_type: str | None = None, domain: str | None = None,
+                              cursor: str | None = None, limit: Annotated[int, Field(ge=1, le=200)] = 50,
+                              snapshot_id: str | None = None) -> dict:
+        """Search raw indexed PlantUML and optionally filter extracted participants or messages."""
+        if not query.strip():
+            raise ValueError("query must not be blank")
+        with closing(open_db(cfg.mdr.db_path)) as conn:
+            return diagrams.list_diagrams(conn, query=query, participant=participant, message=message,
+                                          diagram_type=diagram_type, domain=domain, cursor=cursor,
+                                          limit=limit, snapshot_id=snapshot_id)
+
+    @mcp.tool
+    async def get_diagram(diagram_id: str, diagram_revision: str | None = None) -> dict:
+        """Return a diagram's exact raw PlantUML and documentary source locator."""
+        with closing(open_db(cfg.mdr.db_path)) as conn:
+            return diagrams.get_diagram(conn, diagram_id, diagram_revision)
+
+    @mcp.tool
+    async def parse_diagram(diagram_id: str, diagram_revision: str | None = None) -> dict:
+        """Return a conservative typed parse with unsupported constructs marked partial."""
+        with closing(open_db(cfg.mdr.db_path)) as conn:
+            item = diagrams.get_diagram(conn, diagram_id, diagram_revision)
+        return {"diagram_id": diagram_id, "diagram_revision": item["diagram_revision"],
+                **diagrams.parse(item["raw_plantuml"]), "provenance": item["provenance"]}
+
+    @mcp.tool
+    async def validate_diagram(diagram_id: str, diagram_revision: str | None = None) -> dict:
+        """Check indexed PlantUML syntax with pinned local sandboxed renderer; fidelity remains unassessed."""
+        with closing(open_db(cfg.mdr.db_path)) as conn:
+            item = diagrams.get_diagram(conn, diagram_id, diagram_revision)
+            row = conn.execute("SELECT diagnostic FROM mdr_diagrams WHERE diagram_id=?", (diagram_id,)).fetchone()
+        return {"diagram_id": diagram_id, "diagram_revision": item["diagram_revision"],
+                **diagrams.validate_with_renderer(item["raw_plantuml"], row[0])}
+
+    @mcp.tool
+    async def get_original_diagram(diagram_id: str, diagram_revision: str | None = None) -> dict:
+        """Report original image availability; source DOCX assets are not retained in this index."""
+        with closing(open_db(cfg.mdr.db_path)) as conn:
+            item = diagrams.get_diagram(conn, diagram_id, diagram_revision)
+        return {"diagram_id": diagram_id, "diagram_revision": item["diagram_revision"],
+                "status": "UNAVAILABLE", "source_asset_id": None, "media_type": None,
+                "sha256": None, "reason": "Original DOCX image linkage is not recorded by the Markdown index"}
+
+    @mcp.tool
+    async def compare_diagram_narrative(diagram_id: str, diagram_revision: str | None = None) -> dict:
+        """Compare local diagram labels with same-section narrative; findings are lexical and not fidelity claims."""
+        with closing(open_db(cfg.mdr.db_path)) as conn:
+            item = diagrams.get_diagram(conn, diagram_id, diagram_revision)
+            row = conn.execute("SELECT content FROM mdr_sections WHERE id=?", (item["observed_section_row_id"],)).fetchone()
+        narrative = row[0] if row else ""
+        narrative = narrative.replace(item["raw_plantuml"], "")
+        parsed = diagrams.parse(item["raw_plantuml"])
+        names = {m.group(0) for m in re.finditer(r"\b[A-Z][a-zA-Z]+(?:Instruction|Confirmation|Report|Request|Response|Advice)\b", narrative)}
+        labels = {m["name"] for m in parsed["messages"]}
+        findings = [{"kind": "NARRATIVE_ONLY_MENTION", "label": name,
+                     "assertion_status": "LEXICAL_CANDIDATE", "source_scope": "same_section",
+                     "narrative_span": {"start": narrative.find(name), "end": narrative.find(name) + len(name)}}
+                    for name in sorted(names - labels)]
+        before = row[0].split(item["raw_plantuml"], 1)[0] if row else ""
+        local = re.split(r"(?im)^Scenario\s+[A-Z]\s*$", before)[-1]
+        initiator = re.search(r"MandateInitiationRequest message from the (debtor|creditor)", local, re.I)
+        if initiator and parsed["messages"]:
+            first = parsed["messages"][0]
+            if first["sender"].casefold() != initiator.group(1).casefold():
+                findings.append({"kind": "INITIATOR_DIRECTION_CONFLICT",
+                                 "narrative_claim": initiator.group(0),
+                                 "narrative_span": {"start": before.rfind(local) + initiator.start(),
+                                                    "end": before.rfind(local) + initiator.end()},
+                                 "diagram_sender": first["sender"], "diagram_line": first["line"],
+                                 "assertion_status": "SOURCE_LOCAL_CONFLICT"})
+        return {"diagram_id": diagram_id, "diagram_revision": item["diagram_revision"],
+                "status": "PARTIAL", "findings": findings,
+                "raw_plantuml_sha256": item["plantuml_sha256"], "fidelity_status": "NOT_ASSESSED"}
+
+    @mcp.tool
+    async def get_diagram_provenance(diagram_id: str, diagram_revision: str | None = None) -> dict:
+        """Return source-local extraction lineage and separate publication, index and content revisions."""
+        with closing(open_db(cfg.mdr.db_path)) as conn:
+            item = diagrams.get_diagram(conn, diagram_id, diagram_revision)
+            snap = diagrams.snapshot(conn)
+        return {"diagram_id": diagram_id, "diagram_revision": item["diagram_revision"],
+                "document_id": item["document_id"], "section_id": item["section_id"],
+                "source_revision": item["source_revision"], "publication_release": item["publication_release"],
+                "snapshot_id": snap, "plantuml_sha256": item["plantuml_sha256"],
+                "source_locator": item["source_locator"], "rel_path": item["rel_path"],
+                **item["provenance"]}
+
+    @mcp.tool
+    async def get_inventory_summary(snapshot_id: str | None = None, domain: str | None = None) -> dict:
+        """Count all indexed documents, including zero-diagram documents, and diagram statuses."""
+        with closing(open_db(cfg.mdr.db_path)) as conn:
+            return diagrams.inventory_summary(conn, domain, snapshot_id)
+
+    @mcp.tool
+    async def resolve_section(section_id: str) -> dict:
+        """Resolve a persistent section identity; stale identities fail explicitly."""
+        with closing(open_db(cfg.mdr.db_path)) as conn:
+            row = conn.execute(
+                "SELECT s.id, s.rel_path, s.heading_path, s.content, i.section_id "
+                "FROM mdr_section_identity i JOIN mdr_sections s ON s.id=i.row_id "
+                "WHERE i.section_id=?", (section_id,)
+            ).fetchone()
+            if row is None:
+                raise ValueError("SECTION_NOT_FOUND_OR_STALE")
+            return {"section_id": row["section_id"], "observed_section_row_id": row["id"],
+                    "rel_path": row["rel_path"], "heading_path": row["heading_path"],
+                    "content": row["content"], "source_revision": cfg.mdr.source_revision,
+                    "snapshot_id": diagrams.snapshot(conn)}
 
     @mcp.custom_route("/mdr/{rel_path:path}", methods=["GET"])
     async def get_mdr(request: Request) -> Response:
@@ -212,6 +354,16 @@ def build_mcp(cfg: AppConfig) -> FastMCP:
             content = row["content"]
         return Response(content, media_type="text/markdown; charset=utf-8")
 
+    @mcp.custom_route("/diagram/{diagram_id:path}", methods=["GET"])
+    async def get_diagram_citation(request: Request) -> Response:
+        try:
+            with closing(open_db(cfg.mdr.db_path)) as conn:
+                item = diagrams.get_diagram(conn, request.path_params["diagram_id"])
+        except ValueError:
+            return PlainTextResponse("Diagram not found or stale", status_code=404)
+        return Response(item["raw_plantuml"], media_type="text/plain; charset=utf-8",
+                        headers={"ETag": item["plantuml_sha256"]})
+
     return mcp
 
 
@@ -220,10 +372,11 @@ def main() -> int:
     parser.add_argument("--config", default=None, help="TOML config path (overrides MDR_CONFIG)")
     args = parser.parse_args()
     try:
-        with StartupProgress() as progress:
+        with StartupProgress(heartbeat_seconds=None) as progress:
             selected = args.config or os.environ.get("MDR_CONFIG", "config.toml")
             progress.report(f"Reading configuration {selected}")
             cfg = load_config(args.config)
+            progress.start_heartbeat(cfg.server.startup_heartbeat_seconds)
             progress.report(f"Scanning and indexing MDR Markdown under {cfg.mdr.mdr_dir}")
             counts = sync_directory(cfg)
             total_files = counts["total_files"]

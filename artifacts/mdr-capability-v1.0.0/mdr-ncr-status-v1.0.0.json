@@ -1,0 +1,14 @@
+{
+  "release": "mdr-capability-v1.0.0",
+  "scope": "mdr-fastmcp only",
+  "findings": [
+    {"id": "NCR-003", "status": "VERIFIED_LOCAL", "evidence": "Document-wide msg_ids explicitly marked DOCUMENT; no section-local exact assertion is made by native diagram records.", "tests": ["MDR12-030"]},
+    {"id": "NCR-004", "status": "BLOCKED", "evidence": "Original DOCX image-to-diagram linkage was not retained; native tool returns UNAVAILABLE.", "tests": ["MDR12-026", "MDR12-027"]},
+    {"id": "NCR-010", "status": "VERIFIED_LOCAL", "evidence": "UUID-backed identities and non-reused row sequence; historical 1569/1570 not recoverable and receive no fabricated alias.", "tests": ["MDR12-010", "MDR12-011", "MDR12-012", "MDR12-013", "MDR12-014", "MDR12-015", "MDR12-016"]},
+    {"id": "NCR-011", "status": "VERIFIED_LOCAL", "evidence": "Individual diagram records and complete paginated inventory over 1124 blocks.", "tests": ["MDR12-001", "MDR12-002", "MDR12-003", "MDR12-034"]},
+    {"id": "NCR-012", "status": "IMPLEMENTED", "evidence": "Syntax sidecar and source-local findings exist; original-image fidelity remains NOT_ASSESSED, so full closure is pending.", "tests": ["MDR12-024", "MDR12-028", "MDR12-029"]},
+    {"id": "OBS-003", "status": "VERIFIED_LOCAL", "evidence": "Public reindex tool removed; local maintenance CLI added. Proxy route removal not verified here.", "tests": ["MDR12-033"]},
+    {"id": "OBS-004", "status": "VERIFIED_LOCAL", "evidence": "Native legacy results qualify msg_ids as DOCUMENT scope.", "tests": ["MDR12-030"]}
+  ],
+  "proxy_and_connector_closure": "NOT_ASSESSED"
+}

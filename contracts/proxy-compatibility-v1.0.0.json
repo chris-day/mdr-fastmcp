@@ -1,0 +1,16 @@
+{
+  "contract_version": "1.0.0",
+  "upstream": "mdr-fastmcp",
+  "expected_proxy_prefix": "mdr_",
+  "native_read_tools": ["list_diagrams", "search_diagrams", "get_diagram", "parse_diagram", "validate_diagram", "get_original_diagram", "compare_diagram_narrative", "get_diagram_provenance", "get_inventory_summary", "resolve_section"],
+  "legacy_read_tools": ["list_mdrs", "search_mdr", "read_section", "read_mdr"],
+  "retired_public_admin_tool": "reindex_mdrs",
+  "identifier_prefixes": {"document": "mdr:document:v2:", "section": "mdr:section:v2:", "diagram": "mdr:diagram:v2:"},
+  "row_id_semantics": "generation_scoped_locator_not_logical_identity",
+  "legacy_mdr_v1_semantics": "proxy_owned; no upstream decoding or fabricated alias",
+  "cursor": {"default_limit": 50, "maximum_limit": 200, "binds": ["snapshot_id", "filters", "sort_order"], "stale_error": "STALE_CURSOR"},
+  "required_preservation": ["raw_plantuml", "plantuml_sha256", "diagram_id", "diagram_revision", "snapshot_id", "complete", "errors", "provenance"],
+  "original_asset_policy": "UNAVAILABLE until a verified DOCX asset manifest exists",
+  "syntax_semantics": "VALID means pinned renderer syntax acceptance; semantic and fidelity status remain independent",
+  "publication_release_semantics": "nullable best-effort source label; not equivalent to source_revision or snapshot_id"
+}

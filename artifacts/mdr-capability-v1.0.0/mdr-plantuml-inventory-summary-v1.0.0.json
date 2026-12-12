@@ -1,0 +1,425 @@
+{
+  "contract_version": "1.0.0",
+  "snapshot_id": "b152a324c9c4132ff4c153157facb5abb4fabf9b89604230a9e67564649895d2",
+  "total_documents": 65,
+  "total_diagrams": 1124,
+  "documents": [
+    {
+      "document_id": "mdr:document:v2:62951a23621c4226ab13809f36481e2c",
+      "rel_path": "Guarantees_Final_MDR_Part1_March2013.md",
+      "publication_release": "2013",
+      "diagram_count": 18
+    },
+    {
+      "document_id": "mdr:document:v2:c2f5465e96224acda7d368d4bbd3f961",
+      "rel_path": "ISO20022_MDR1_Benchmark_Reporting_v1.md",
+      "publication_release": "2002",
+      "diagram_count": 3
+    },
+    {
+      "document_id": "mdr:document:v2:d6e7cd684e314c06b66e634d3c50290c",
+      "rel_path": "ISO20022_MDRPART1_FactoringServices_2015_04_24.md",
+      "publication_release": "2002",
+      "diagram_count": 15
+    },
+    {
+      "document_id": "mdr:document:v2:a3cc7aef50e5403a87c921e1d6e92123",
+      "rel_path": "ISO20022_MDRPart1_ATICA_v5_March2026_v2_1.md",
+      "publication_release": "2002",
+      "diagram_count": 86
+    },
+    {
+      "document_id": "mdr:document:v2:36db2896b4d148e38fe34f9acd19461c",
+      "rel_path": "ISO20022_MDRPart1_ATMInterfaceAndManagement_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 12
+    },
+    {
+      "document_id": "mdr:document:v2:8f322241969c45b487fc9fab897a32c6",
+      "rel_path": "ISO20022_MDRPart1_AccountSwitching_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 30
+    },
+    {
+      "document_id": "mdr:document:v2:ae8f83395a23477a9cfb3ed69ff6a7c2",
+      "rel_path": "ISO20022_MDRPart1_AuthoritiesFinancialInvestigations_2023_2024_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 7
+    },
+    {
+      "document_id": "mdr:document:v2:f2224b7bd55a4349980d0e7b2da7381b",
+      "rel_path": "ISO20022_MDRPart1_BankAccountManagement_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 17
+    },
+    {
+      "document_id": "mdr:document:v2:d9aae4f03ac64220a83b06333bb60ed8",
+      "rel_path": "ISO20022_MDRPart1_BankServicesBilling_2023_2024_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 3
+    },
+    {
+      "document_id": "mdr:document:v2:f3dc3069eaba489fb6be149e34adda86",
+      "rel_path": "ISO20022_MDRPart1_BankToCustomerCashManagement_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 12
+    },
+    {
+      "document_id": "mdr:document:v2:8b0292cf46fc4e76bf80cca291ef24f3",
+      "rel_path": "ISO20022_MDRPart1_BuyerProtection_v1.md",
+      "publication_release": "2002",
+      "diagram_count": 8
+    },
+    {
+      "document_id": "mdr:document:v2:efb9e80fa642455cb772f442aff71532",
+      "rel_path": "ISO20022_MDRPart1_CAPE_caaa_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 19
+    },
+    {
+      "document_id": "mdr:document:v2:431c41e5072448fcb8efbd7495b10f54",
+      "rel_path": "ISO20022_MDRPart1_CAPE_casp_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 15
+    },
+    {
+      "document_id": "mdr:document:v2:c69ca330a03145a087a27e91cc28d28c",
+      "rel_path": "ISO20022_MDRPart1_CAPE_catm_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 8
+    },
+    {
+      "document_id": "mdr:document:v2:1dc3ee57a501432bb3837d14657f2a27",
+      "rel_path": "ISO20022_MDRPart1_CCPSupervisoryReporting_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 2
+    },
+    {
+      "document_id": "mdr:document:v2:ac24e57e90544d26a960408250a9af83",
+      "rel_path": "ISO20022_MDRPart1_CSDRBuyInReporting_2024_2025_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 1
+    },
+    {
+      "document_id": "mdr:document:v2:17e215a7c7a34e7885d8ef23ef2c5a4f",
+      "rel_path": "ISO20022_MDRPart1_CashDepositOrWithdrawalRequest_v1.md",
+      "publication_release": "2002",
+      "diagram_count": 2
+    },
+    {
+      "document_id": "mdr:document:v2:4e7e3e15c60144e79fa5b3b29d9cc04c",
+      "rel_path": "ISO20022_MDRPart1_CashManagement_2024_2025_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 36
+    },
+    {
+      "document_id": "mdr:document:v2:cd63fdf665fc47d68bffee4b3188edd2",
+      "rel_path": "ISO20022_MDRPart1_CentralCounterPartySecuritiesClearing_Maintenance_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 15
+    },
+    {
+      "document_id": "mdr:document:v2:8a219050e993463cb959f2bcabab07f0",
+      "rel_path": "ISO20022_MDRPart1_ChargesManagement_2024_2025_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 4
+    },
+    {
+      "document_id": "mdr:document:v2:b8d6c516ba46476590877d111e932aea",
+      "rel_path": "ISO20022_MDRPart1_ChequesManagement_2023_2024_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 5
+    },
+    {
+      "document_id": "mdr:document:v2:94b608d687974b0baf2bd00949e85358",
+      "rel_path": "ISO20022_MDRPart1_ConsolidatedTapeProviderDataReporting_v1.md",
+      "publication_release": "2002",
+      "diagram_count": 14
+    },
+    {
+      "document_id": "mdr:document:v2:b2192e8014ac4771b60669319b149b4c",
+      "rel_path": "ISO20022_MDRPart1_CorporateActions_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 43
+    },
+    {
+      "document_id": "mdr:document:v2:1e46c9fdf9a2406aa1f61952c9f2828a",
+      "rel_path": "ISO20022_MDRPart1_CreditorPaymentActivationRequest_2025_2026_v2_1.md",
+      "publication_release": "2002",
+      "diagram_count": 10
+    },
+    {
+      "document_id": "mdr:document:v2:4504f4f5901c49b4ba82b4c7fb9d6845",
+      "rel_path": "ISO20022_MDRPart1_CrossBorderTransactionsCurrencyControlReporting_2023_2024_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 11
+    },
+    {
+      "document_id": "mdr:document:v2:34c6ff3543d448b6abc8ca7723854f5b",
+      "rel_path": "ISO20022_MDRPart1_ESAP_Metadata_Reporting_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 6
+    },
+    {
+      "document_id": "mdr:document:v2:d826bab9f28f4de1acc61650c80472a0",
+      "rel_path": "ISO20022_MDRPart1_ExceptionsAndInvestigationsModernisation_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 32
+    },
+    {
+      "document_id": "mdr:document:v2:4bac9c405e23444c877e54e6a9f8d748",
+      "rel_path": "ISO20022_MDRPart1_ExceptionsAndInvestigations_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 23
+    },
+    {
+      "document_id": "mdr:document:v2:dcd57f55f35642c58028c6e073a9322c",
+      "rel_path": "ISO20022_MDRPart1_FITRR_TradeRepositoryReporting_May2024_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 9
+    },
+    {
+      "document_id": "mdr:document:v2:ca58db0e420140c19ddf464350941578",
+      "rel_path": "ISO20022_MDRPart1_FITRR_TransactionAndFinancialInstrumentsDataReporting_FastTrackMaintenance2025_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 31
+    },
+    {
+      "document_id": "mdr:document:v2:cc7c5a95f206499d853e0294b42d7376",
+      "rel_path": "ISO20022_MDRPart1_FXPostTradeConfirmation_2024_2025_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 10
+    },
+    {
+      "document_id": "mdr:document:v2:d9bb1034468b467ca64af15e05246e81",
+      "rel_path": "ISO20022_MDRPart1_FXPostTradeTradeCapture_2024_2025_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 6
+    },
+    {
+      "document_id": "mdr:document:v2:eaa7c04b82ae45129fd3c52a41b783b3",
+      "rel_path": "ISO20022_MDRPart1_GeneralMeeting_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 10
+    },
+    {
+      "document_id": "mdr:document:v2:94624b35d93c44dbbaf202d10c69b888",
+      "rel_path": "ISO20022_MDRPart1_InvestmentFunds_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 144
+    },
+    {
+      "document_id": "mdr:document:v2:c4c9f9901462440883b3046a1bdd0794",
+      "rel_path": "ISO20022_MDRPart1_InvoiceTaxReport_v1.md",
+      "publication_release": "2002",
+      "diagram_count": 11
+    },
+    {
+      "document_id": "mdr:document:v2:25627c1b2b7648db83ff3c1dfa427801",
+      "rel_path": "ISO20022_MDRPart1_IssuersAgentsCommunication_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 2
+    },
+    {
+      "document_id": "mdr:document:v2:1688f8d6c5af472fbd95f9f8b59991ab",
+      "rel_path": "ISO20022_MDRPart1_MMSR_Maintenance_2017_v1.md",
+      "publication_release": "2002",
+      "diagram_count": 8
+    },
+    {
+      "document_id": "mdr:document:v2:48a9e9d216f4456f9abb31eff750302b",
+      "rel_path": "ISO20022_MDRPart1_MarketClaims_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 6
+    },
+    {
+      "document_id": "mdr:document:v2:2cf84eda262b49dfaea04c513d23785b",
+      "rel_path": "ISO20022_MDRPart1_MultilateralSettlement_2023_2024_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 5
+    },
+    {
+      "document_id": "mdr:document:v2:03b9043691d745d59d0c10b29df5e59e",
+      "rel_path": "ISO20022_MDRPart1_NotificationOfCorrespondence_v1.md",
+      "publication_release": "2002",
+      "diagram_count": 3
+    },
+    {
+      "document_id": "mdr:document:v2:447b8f74ed024af9ae3f59c4732a4a3c",
+      "rel_path": "ISO20022_MDRPart1_NotificationToReceive_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 12
+    },
+    {
+      "document_id": "mdr:document:v2:c30f836d7f75424599ec755c3ac7f7b3",
+      "rel_path": "ISO20022_MDRPart1_Order_Book_Data_Reporting_Aug2023_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 5
+    },
+    {
+      "document_id": "mdr:document:v2:ffe83c839bfb414d83932b97fa4cb7b3",
+      "rel_path": "ISO20022_MDRPart1_PaymentTracking_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 7
+    },
+    {
+      "document_id": "mdr:document:v2:79b5fe754ed04cd29b1b1b0d9e773b89",
+      "rel_path": "ISO20022_MDRPart1_PaymentsClearingAndSettlement_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 45
+    },
+    {
+      "document_id": "mdr:document:v2:aed7a0fbdfe74ec4b673eb1c33bf4026",
+      "rel_path": "ISO20022_MDRPart1_PaymentsInitiation_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 20
+    },
+    {
+      "document_id": "mdr:document:v2:c27f56dc3e764408a4a5eb47a0510a57",
+      "rel_path": "ISO20022_MDRPart1_PaymentsMandates_2023_2024_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 30
+    },
+    {
+      "document_id": "mdr:document:v2:d0ca2d5a624d4f48b6d58dcc8f73df98",
+      "rel_path": "ISO20022_MDRPart1_PostTradeForeignExchange_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 15
+    },
+    {
+      "document_id": "mdr:document:v2:65de520188044df985ec62be74363615",
+      "rel_path": "ISO20022_MDRPart1_PostTradeMatching_2024_2025_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 26
+    },
+    {
+      "document_id": "mdr:document:v2:14fe72ce9b534ed1ae7183e6c192b482",
+      "rel_path": "ISO20022_MDRPart1_RequestToPayService_2023_2024_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 7
+    },
+    {
+      "document_id": "mdr:document:v2:8362a5dfa84b4fff95ae8b18c264bab0",
+      "rel_path": "ISO20022_MDRPart1_SSI_v1.md",
+      "publication_release": "2002",
+      "diagram_count": 17
+    },
+    {
+      "document_id": "mdr:document:v2:2723095dcd8741a5ae792fa3b6c8995c",
+      "rel_path": "ISO20022_MDRPart1_SecuritiesMarketsRegulatoryReporting_SettlementFails_v4.md",
+      "publication_release": "2002",
+      "diagram_count": 8
+    },
+    {
+      "document_id": "mdr:document:v2:14958b420d674ad7956d25894cac27a7",
+      "rel_path": "ISO20022_MDRPart1_SecuritiesMarketsRegulatoryReporting_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 4
+    },
+    {
+      "document_id": "mdr:document:v2:e7943cb9488343ddb18d042b66e80b94",
+      "rel_path": "ISO20022_MDRPart1_SettlementAndReconciliation_2021_2022.md",
+      "publication_release": "2002",
+      "diagram_count": 68
+    },
+    {
+      "document_id": "mdr:document:v2:97deca0104fa4459aad013ad3997e873",
+      "rel_path": "ISO20022_MDRPart1_SettlementAndReconciliation_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 68
+    },
+    {
+      "document_id": "mdr:document:v2:9e88ce2eea294ed090b247d3734d59ae",
+      "rel_path": "ISO20022_MDRPart1_ShareholderIdentificationDisclosure_2023_2024_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 3
+    },
+    {
+      "document_id": "mdr:document:v2:bf3291bf62f8476599703ba13f4fb4c1",
+      "rel_path": "ISO20022_MDRPart1_StandAloneRemittanceAdvice_2025_2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 11
+    },
+    {
+      "document_id": "mdr:document:v2:21afe98b9af948c7813c363362ff9d34",
+      "rel_path": "ISO20022_MDRPart1_T2_T2S_Consolidation_Calendar_RefData_v3.md",
+      "publication_release": "2002",
+      "diagram_count": 3
+    },
+    {
+      "document_id": "mdr:document:v2:6688d9d9cd2a467e8bb9997f0aa8f03b",
+      "rel_path": "ISO20022_MDRPart1_TransparencyOfHoldings_2016_2017_v3.md",
+      "publication_release": "2002",
+      "diagram_count": 11
+    },
+    {
+      "document_id": "mdr:document:v2:aea267c737414707a99afafb12d9b65f",
+      "rel_path": "ISO20022_MDRPart1_TripartyCollateralManagement_v1.md",
+      "publication_release": "2002",
+      "diagram_count": 12
+    },
+    {
+      "document_id": "mdr:document:v2:0cb0b36925614f8980d942cb28cb68c3",
+      "rel_path": "ISO20022_MUG_ATICA_v5_Feb2026_v2.md",
+      "publication_release": "2002",
+      "diagram_count": 3
+    },
+    {
+      "document_id": "mdr:document:v2:df9303a756c74641bd2ea3f4f00fa754",
+      "rel_path": "ISO20022_SecuritiesFinancingTransactionRegulatoryReporting_MDRPart1_v1.md",
+      "publication_release": "2002",
+      "diagram_count": 10
+    },
+    {
+      "document_id": "mdr:document:v2:8f5f920c48e0490c896a5d3a0cafb3d2",
+      "rel_path": "InvoiceFinancingRequest_MDR_Part1_October_2007.md",
+      "publication_release": "2007",
+      "diagram_count": 0
+    },
+    {
+      "document_id": "mdr:document:v2:0a94a5ffecb94b6cbf7650d0b53a3c5b",
+      "rel_path": "MDR_Part1_TradeServicesManagement_Maintenance_2014_2015.md",
+      "publication_release": "2014-2015",
+      "diagram_count": 10
+    },
+    {
+      "document_id": "mdr:document:v2:13b8c3c95e664c8b92d9b89a1853db7d",
+      "rel_path": "Total_Portfolio_Valuation_Statement_Reporting_MRD_Part1_October_2011.md",
+      "publication_release": "2011",
+      "diagram_count": 3
+    },
+    {
+      "document_id": "mdr:document:v2:b83a8d0625c04ec1bd99e51fd8f932d6",
+      "rel_path": "iso20022_mdrpart1_collateralmanagement_2021_2022.md",
+      "publication_release": "2002",
+      "diagram_count": 24
+    }
+  ],
+  "by_type": {
+    "activity": 202,
+    "component": 6,
+    "mixed": 73,
+    "sequence": 769,
+    "state": 9,
+    "structural": 24,
+    "unknown": 41
+  },
+  "by_syntax_status": {
+    "NOT_ASSESSED": 1123,
+    "UNSUPPORTED": 1
+  },
+  "by_publication_release": {
+    "2002": 1093,
+    "2011": 3,
+    "2013": 18,
+    "2014-2015": 10
+  },
+  "by_original_asset_status": {
+    "UNAVAILABLE": 1124
+  },
+  "by_domain": {
+    "UNKNOWN": 1124
+  },
+  "complete": true,
+  "errors": []
+}

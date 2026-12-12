@@ -9,6 +9,8 @@ host = "192.168.1.160"
 port = 8446
 mcp_path = "/mcp"
 citation_base_url = "https://starlord.perdl.com:8446"
+# Optional: seconds between startup heartbeats (default 30); use "never" to disable.
+startup_heartbeat_seconds = 30
 
 [server.tls]
 certfile = "/var/abinitio/abinitio-app-hub/config/ssl/nginx-bundle.crt"

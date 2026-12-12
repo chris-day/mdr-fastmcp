@@ -31,6 +31,7 @@ class ServerConfig:
     mcp_path: str
     citation_base_url: str
     tls: TlsConfig | None
+    startup_heartbeat_seconds: float | None = 30
 
 
 @dataclass(frozen=True)
@@ -118,12 +119,18 @@ def load_config(config_path: str | Path | None = None) -> AppConfig:
     parsed_url = urlsplit(citation_base_url)
     if parsed_url.scheme not in ("http", "https") or not parsed_url.netloc or parsed_url.path:
         raise ValueError("server.citation_base_url must be an HTTP(S) origin")
+    heartbeat = server_data.get("startup_heartbeat_seconds", 30)
+    if heartbeat == "never":
+        heartbeat = None
+    elif type(heartbeat) not in (int, float) or not 0 < heartbeat < float("inf"):
+        raise ValueError('server.startup_heartbeat_seconds must be a positive number or "never"')
     server = ServerConfig(
         host=_string(server_data, "host", "server"),
         port=port,
         mcp_path=mcp_path,
         citation_base_url=citation_base_url,
         tls=tls,
+        startup_heartbeat_seconds=heartbeat,
     )
     mode = _string(retrieval_data, "mode", "retrieval")
     if mode != "keyword":
