@@ -27,3 +27,14 @@ def test_chunking_preserves_content_and_limit() -> None:
     assert all(len(s.content) <= 20 for s in sections)
     assert "".join(s.content for s in sections) == text
     assert all(s.heading_path == "Heading" for s in sections)
+
+
+def test_chunking_keeps_plantuml_fences_together() -> None:
+    diagram = "```plantuml\n@startuml\nA -> B: hello\n@enduml\n```\n"
+    text = "# Heading\n" + "x" * 30 + "\n" + diagram + "after\n"
+
+    sections = parse_markdown(text, "fallback", 60)
+
+    assert "".join(section.content for section in sections) == text
+    assert all(len(section.content) <= 60 for section in sections)
+    assert any(diagram in section.content for section in sections)

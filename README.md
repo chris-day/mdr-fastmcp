@@ -40,6 +40,8 @@ Markdown files are written to `output_md/`. You can also convert one file and ch
 
 Use `--output-dir` and `--model` to change the defaults. The default model is `gpt-4o`; it must support image input. Set `OPENAI_BASE_URL` if you use an OpenAI-compatible service. PNG and JPEG images are sent directly to the model. Single-frame TIFF images are converted to PNG with Pillow. EMF and WMF images are rendered to PNG with `metafile-render`; if it rejects a metafile, the converter uses Inkscape when installed and prints a warning. Install Inkscape to enable this fallback for complex MDR diagrams. Diagrams become fenced PlantUML blocks, while images classified as `SKIP` are removed. Unsupported image types, multi-frame TIFFs, and unrecognized model replies stop conversion with an error. Partial EMF or WMF rendering prints a warning.
 
-An API key is required when converting images. Text-only documents work without one. To remove all images without calling an API, run `.venv/bin/mdr-docx-to-md --skip-images`. The full CLI reference is available with `.venv/bin/mdr-docx-to-md --help`.
+An API key is required for images without a curated override. Text-only documents work without one. To remove all images without calling an API, run `.venv/bin/mdr-docx-to-md --skip-images`. The full CLI reference is available with `.venv/bin/mdr-docx-to-md --help`.
+
+The Cash Deposit and Cash Withdrawal role illustrations in the Cash Deposit or Withdrawal Request MDR have reviewed PlantUML overrides keyed to their exact image hashes. This preserves those two diagrams on subsequent conversions even if the vision model would classify the pictograms as decorative.
 
 TLS encrypts connections; it does not restrict who can call MCP tools. Restrict the endpoint to trusted clients or put it behind an authentication gateway before exposing it publicly.

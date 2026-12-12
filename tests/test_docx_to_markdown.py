@@ -1,6 +1,7 @@
 """Integration coverage for the DOCX image and HTML conversion path."""
 
 import base64
+import hashlib
 import io
 import zipfile
 from pathlib import Path
@@ -256,6 +257,22 @@ def test_tiff_is_converted_to_png_before_vision(tmp_path):
     convert_docx_to_markdown(source, output, md_vision=TiffVision())
 
     assert output.read_text().strip() == "Example document"
+
+
+def test_curated_diagram_is_used_without_api_call(tmp_path, monkeypatch):
+    source = tmp_path / "source.docx"
+    output = tmp_path / "source.md"
+    _docx(source, images=1)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.setitem(
+        docx_to_markdown.CURATED_DIAGRAMS,
+        hashlib.sha256(_PNG).hexdigest(),
+        "@startuml\nAlice -> Bob: cash\n@enduml",
+    )
+
+    convert_docx_to_markdown(source, output)
+
+    assert "Alice -> Bob: cash" in output.read_text()
 
 
 def test_multiframe_tiff_is_rejected(tmp_path):

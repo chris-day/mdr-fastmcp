@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass
 
 
@@ -18,10 +19,27 @@ class ParsedSection:
     content: str
 
 
+def _chunk_units(content: str) -> Iterator[str]:
+    """Keep complete PlantUML fences together when chunking Markdown."""
+    diagram_lines: list[str] = []
+    for line in content.splitlines(keepends=True):
+        if diagram_lines:
+            diagram_lines.append(line)
+            if line.strip() == "```":
+                yield "".join(diagram_lines)
+                diagram_lines = []
+        elif line.strip().casefold() == "```plantuml":
+            diagram_lines = [line]
+        else:
+            yield line
+    if diagram_lines:
+        yield "".join(diagram_lines)
+
+
 def _chunks(content: str, maximum: int) -> list[str]:
     chunks: list[str] = []
     current = ""
-    for line in content.splitlines(keepends=True):
+    for line in _chunk_units(content):
         while line:
             room = maximum - len(current)
             if room == 0:

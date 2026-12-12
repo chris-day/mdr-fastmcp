@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import io
 import os
 import re
@@ -13,10 +14,13 @@ import tempfile
 import uuid
 from pathlib import Path
 
+from .curated_diagrams import CURATED_DIAGRAMS
+
 
 PLANTUML_PROMPT = """Analyze this image.
-- If it is a diagram (sequence, class, activity, flowchart, architecture, component, state, ER, or use case), convert it into valid PlantUML code. Output ONLY a fenced ```plantuml code block starting with @startuml and ending with @enduml.
-- If it is NOT a diagram (e.g., a company logo, decorative icon, or photo), output ONLY the word: SKIP
+- If it communicates a relationship, direction, transfer, or process between labeled roles or entities, treat it as a diagram even if it uses pictograms or looks like an infographic. Also convert sequence, class, activity, flowchart, architecture, component, state, ER, and use-case diagrams. Preserve the labels and arrow direction; do not invent extra steps.
+- For a diagram, output ONLY a fenced ```plantuml code block starting with @startuml and ending with @enduml.
+- For a standalone logo, decorative icon, photo, or blank image with no meaningful relationships, output ONLY the word: SKIP.
 """
 
 _PLANTUML_BODY = re.compile(
@@ -174,6 +178,12 @@ def convert_docx_to_markdown(
         mime_type = image.content_type.lower()
         if mime_type not in {"image/png", "image/jpeg", "image/tiff", *_METAFILE_MIME_TYPES}:
             raise ValueError(f"Unsupported image type {mime_type!r} in {docx_path}")
+        with image.open() as image_stream:
+            image_bytes = image_stream.read()
+        curated = CURATED_DIAGRAMS.get(hashlib.sha256(image_bytes).hexdigest())
+        if curated is not None:
+            blocks[token] = _diagram_block(curated, docx_path, len(blocks) + 1, mime_type)
+            return {"alt": token}
         if md_vision is None:
             from openai import OpenAI
 
@@ -186,8 +196,6 @@ def convert_docx_to_markdown(
                 llm_client=OpenAI(), llm_model=model, llm_prompt=PLANTUML_PROMPT
             )
 
-        with image.open() as image_stream:
-            image_bytes = image_stream.read()
         if mime_type in _METAFILE_MIME_TYPES:
             image_bytes = _rasterize_metafile(image_bytes, mime_type, docx_path)
             suffix = ".png"
