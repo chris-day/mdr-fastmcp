@@ -1,13 +1,16 @@
 """Integration coverage for the DOCX image and HTML conversion path."""
 
 import base64
+import io
 import zipfile
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 import metafile_render
+from PIL import Image
 
+from mdr_fastmcp import docx_to_markdown
 from mdr_fastmcp.docx_to_markdown import convert_docx_to_markdown, main
 
 
@@ -37,9 +40,12 @@ def _docx(path: Path, *, images: int, image_type: str = "png", image_data: bytes
         + image_run * images
         + "</w:body></w:document>"
     )
-    image_content_type = (
-        f"image/x-{image_type}" if image_type in {"emf", "wmf"} else "image/png"
-    )
+    image_content_type = {
+        "emf": "image/x-emf",
+        "wmf": "image/x-wmf",
+        "tif": "image/tiff",
+        "tiff": "image/tiff",
+    }.get(image_type, "image/png")
     with zipfile.ZipFile(path, "w") as archive:
         archive.writestr(
             "[Content_Types].xml",
@@ -176,6 +182,81 @@ def test_invalid_metafile_stops_without_output(tmp_path):
     _docx(source, images=1, image_type="wmf", image_data=b"invalid metafile")
 
     with pytest.raises(ValueError, match="Could not render image/x-wmf"):
+        convert_docx_to_markdown(source, output, md_vision=FakeVision([]))
+    assert not output.exists()
+
+
+def test_metafile_resource_limit_uses_inkscape_fallback(tmp_path, monkeypatch, capsys):
+    source = tmp_path / "source.docx"
+    output = tmp_path / "source.md"
+    _docx(source, images=1, image_type="wmf", image_data=b"complex metafile")
+
+    def limited_renderer(data, *, output_format):
+        assert data == b"complex metafile"
+        raise metafile_render.MetafileResourceLimitError("max_clip_operations=64")
+
+    def fake_fallback(data, mime_type, docx_path):
+        assert data == b"complex metafile"
+        assert mime_type == "image/x-wmf"
+        assert docx_path == source
+        return _PNG
+
+    monkeypatch.setattr(metafile_render, "render_metafile", limited_renderer)
+    monkeypatch.setattr(docx_to_markdown, "_rasterize_with_inkscape", fake_fallback)
+
+    convert_docx_to_markdown(
+        source,
+        output,
+        md_vision=FakeVision(["# Description:\n```plantuml\n@startuml\nA -> B\n@enduml\n```"]),
+    )
+
+    assert "A -> B" in output.read_text()
+    assert "used Inkscape fallback" in capsys.readouterr().err
+
+
+def test_missing_inkscape_fallback_is_reported(tmp_path, monkeypatch):
+    monkeypatch.setattr(docx_to_markdown.shutil, "which", lambda command: None)
+
+    with pytest.raises(ValueError, match="install Inkscape"):
+        docx_to_markdown._rasterize_with_inkscape(
+            b"metafile", "image/x-wmf", tmp_path / "source.docx"
+        )
+
+
+def test_tiff_is_converted_to_png_before_vision(tmp_path):
+    source = tmp_path / "source.docx"
+    output = tmp_path / "source.md"
+    with io.BytesIO() as buffer:
+        Image.new("RGB", (3, 2), "red").save(buffer, format="TIFF")
+        _docx(source, images=1, image_type="tif", image_data=buffer.getvalue())
+
+    class TiffVision:
+        def convert(self, path):
+            assert Path(path).suffix == ".png"
+            with Image.open(path) as image:
+                assert image.format == "PNG"
+                assert image.size == (3, 2)
+                assert image.getpixel((0, 0)) == (255, 0, 0)
+            return SimpleNamespace(text_content="# Description:\nSKIP")
+
+    convert_docx_to_markdown(source, output, md_vision=TiffVision())
+
+    assert output.read_text().strip() == "Example document"
+
+
+def test_multiframe_tiff_is_rejected(tmp_path):
+    source = tmp_path / "source.docx"
+    output = tmp_path / "source.md"
+    with io.BytesIO() as buffer:
+        Image.new("RGB", (2, 2), "red").save(
+            buffer,
+            format="TIFF",
+            save_all=True,
+            append_images=[Image.new("RGB", (2, 2), "blue")],
+        )
+        _docx(source, images=1, image_type="tiff", image_data=buffer.getvalue())
+
+    with pytest.raises(ValueError, match="Multi-frame TIFF image"):
         convert_docx_to_markdown(source, output, md_vision=FakeVision([]))
     assert not output.exists()
 

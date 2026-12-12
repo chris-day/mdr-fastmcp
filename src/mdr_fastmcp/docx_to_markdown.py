@@ -6,6 +6,8 @@ import argparse
 import io
 import os
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import uuid
@@ -24,6 +26,73 @@ _PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 _METAFILE_MIME_TYPES = {"image/x-emf", "image/emf", "image/x-wmf", "image/wmf"}
 
 
+def _rasterize_tiff(data: bytes, docx_path: Path) -> bytes:
+    """Convert a single-frame TIFF to a PNG accepted by vision models."""
+    from PIL import Image, ImageOps, UnidentifiedImageError
+
+    try:
+        with Image.open(io.BytesIO(data)) as image:
+            if image.n_frames != 1:
+                raise ValueError(
+                    f"Multi-frame TIFF image in {docx_path} has {image.n_frames} frames"
+                )
+            frame = ImageOps.exif_transpose(image)
+            mode = "RGBA" if "A" in frame.getbands() or "transparency" in frame.info else "RGB"
+            with io.BytesIO() as output:
+                frame.convert(mode).save(output, format="PNG")
+                return output.getvalue()
+    except (UnidentifiedImageError, OSError) as exc:
+        raise ValueError(f"Could not decode TIFF image in {docx_path}: {exc}") from exc
+
+
+def _rasterize_with_inkscape(data: bytes, mime_type: str, docx_path: Path) -> bytes:
+    """Use Inkscape when the portable metafile renderer rejects an image."""
+    inkscape = shutil.which("inkscape")
+    if inkscape is None:
+        raise ValueError(
+            f"Cannot render {mime_type} image in {docx_path}: "
+            "install Inkscape for the fallback renderer"
+        )
+
+    suffix = ".wmf" if "wmf" in mime_type else ".emf"
+    with tempfile.TemporaryDirectory(prefix="mdr-metafile-") as temp_dir:
+        directory = Path(temp_dir)
+        source = directory / f"image{suffix}"
+        output = directory / "image.png"
+        source.write_bytes(data)
+        environment = os.environ.copy()
+        environment.pop("OPENAI_API_KEY", None)
+        environment["XDG_CONFIG_HOME"] = temp_dir
+        environment["XDG_CACHE_HOME"] = temp_dir
+        try:
+            result = subprocess.run(
+                [
+                    inkscape,
+                    str(source),
+                    "--export-dpi=200",
+                    "--export-background=white",
+                    "--export-background-opacity=255",
+                    f"--export-filename={output}",
+                ],
+                env=environment,
+                capture_output=True,
+                text=True,
+                timeout=90,
+            )
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise ValueError(f"Inkscape failed to render {mime_type} in {docx_path}: {exc}") from exc
+        if result.returncode != 0 or not output.is_file():
+            details = (result.stderr or result.stdout).strip()[-400:]
+            raise ValueError(
+                f"Inkscape failed to render {mime_type} in {docx_path}"
+                + (f": {details}" if details else "")
+            )
+        png = output.read_bytes()
+        if not png.startswith(_PNG_SIGNATURE):
+            raise ValueError(f"Inkscape did not produce PNG for {mime_type} in {docx_path}")
+        return png
+
+
 def _rasterize_metafile(data: bytes, mime_type: str, docx_path: Path) -> bytes:
     """Render an EMF or WMF into PNG bytes for the vision model."""
     from metafile_render import MetafileError, render_metafile
@@ -31,7 +100,19 @@ def _rasterize_metafile(data: bytes, mime_type: str, docx_path: Path) -> bytes:
     try:
         result = render_metafile(data, output_format="png")
     except MetafileError as exc:
-        raise ValueError(f"Could not render {mime_type} image in {docx_path}: {exc}") from exc
+        try:
+            png = _rasterize_with_inkscape(data, mime_type, docx_path)
+        except ValueError as fallback_error:
+            raise ValueError(
+                f"Could not render {mime_type} image in {docx_path}: "
+                f"metafile-render: {exc}; {fallback_error}"
+            ) from fallback_error
+        print(
+            f"Warning: metafile-render rejected {mime_type} in {docx_path} "
+            f"({exc}); used Inkscape fallback",
+            file=sys.stderr,
+        )
+        return png
     if not result.data.startswith(_PNG_SIGNATURE):
         raise ValueError(f"Metafile renderer did not produce PNG for {docx_path}")
     if result.partial:
@@ -88,7 +169,7 @@ def convert_docx_to_markdown(
             return {"alt": token}
 
         mime_type = image.content_type.lower()
-        if mime_type not in {"image/png", "image/jpeg", *_METAFILE_MIME_TYPES}:
+        if mime_type not in {"image/png", "image/jpeg", "image/tiff", *_METAFILE_MIME_TYPES}:
             raise ValueError(f"Unsupported image type {mime_type!r} in {docx_path}")
         if md_vision is None:
             from openai import OpenAI
@@ -106,6 +187,9 @@ def convert_docx_to_markdown(
             image_bytes = image_stream.read()
         if mime_type in _METAFILE_MIME_TYPES:
             image_bytes = _rasterize_metafile(image_bytes, mime_type, docx_path)
+            suffix = ".png"
+        elif mime_type == "image/tiff":
+            image_bytes = _rasterize_tiff(image_bytes, docx_path)
             suffix = ".png"
         else:
             suffix = ".jpg" if mime_type == "image/jpeg" else ".png"
