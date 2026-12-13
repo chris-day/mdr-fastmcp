@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import os
 import re
@@ -16,6 +17,7 @@ from typing import Annotated, Literal
 from urllib.parse import quote
 
 import uvicorn
+from uvicorn.config import LOGGING_CONFIG
 from fastmcp import FastMCP
 from pydantic import Field
 from starlette.requests import Request
@@ -69,6 +71,16 @@ class StartupProgress:
                     file=sys.stderr,
                     flush=True,
                 )
+
+
+def uvicorn_log_config(service_name: str) -> dict:
+    """Prefix Uvicorn messages while retaining its default formatters and handlers."""
+    config = copy.deepcopy(LOGGING_CONFIG)
+    for formatter in ("default", "access"):
+        config["formatters"][formatter]["fmt"] = (
+            f"{service_name}:" + config["formatters"][formatter]["fmt"]
+        )
+    return config
 
 
 def citation_url(cfg: AppConfig, rel_path: str, section_id: int) -> str:
@@ -483,7 +495,8 @@ def main() -> int:
                 "ssl_certfile": str(cfg.server.tls.certfile),
                 "ssl_keyfile": str(cfg.server.tls.keyfile),
             }
-        uvicorn.run(app, host=cfg.server.host, port=cfg.server.port, **ssl_args)
+        uvicorn.run(app, host=cfg.server.host, port=cfg.server.port,
+                    log_config=uvicorn_log_config(cfg.server.service_name), **ssl_args)
     except KeyboardInterrupt:
         print("Interrupted; MCP server stopped.", file=sys.stderr, flush=True)
         return 130

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
@@ -32,6 +33,7 @@ class ServerConfig:
     citation_base_url: str
     tls: TlsConfig | None
     startup_heartbeat_seconds: float | None = 30
+    service_name: str = "mdr-fastmcp"
 
 
 @dataclass(frozen=True)
@@ -124,6 +126,9 @@ def load_config(config_path: str | Path | None = None) -> AppConfig:
         heartbeat = None
     elif type(heartbeat) not in (int, float) or not 0 < heartbeat < float("inf"):
         raise ValueError('server.startup_heartbeat_seconds must be a positive number or "never"')
+    service_name = server_data.get("service_name", "mdr-fastmcp")
+    if not isinstance(service_name, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", service_name):
+        raise ValueError("server.service_name must be 1–64 characters: letters, digits, dots, underscores or hyphens; start with a letter or digit")
     server = ServerConfig(
         host=_string(server_data, "host", "server"),
         port=port,
@@ -131,6 +136,7 @@ def load_config(config_path: str | Path | None = None) -> AppConfig:
         citation_base_url=citation_base_url,
         tls=tls,
         startup_heartbeat_seconds=heartbeat,
+        service_name=service_name,
     )
     mode = _string(retrieval_data, "mode", "retrieval")
     if mode != "keyword":

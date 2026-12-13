@@ -41,6 +41,26 @@ def test_relative_paths_and_env_precedence(tmp_path: Path, monkeypatch: pytest.M
     assert explicit.mdr.db_path == tmp_path / "data" / "index.db"
     assert explicit.server.citation_base_url == "https://example.test:8446"
     assert explicit.server.startup_heartbeat_seconds == 30
+    assert explicit.server.service_name == "mdr-fastmcp"
+
+
+def test_custom_service_name(tmp_path: Path) -> None:
+    path = tmp_path / "config.toml"
+    _write_config(path)
+    path.write_text(path.read_text().replace('mcp_path = "/mcp"',
+                                              'mcp_path = "/mcp"\nservice_name = "mdr.api_1"'))
+    assert load_config(path).server.service_name == "mdr.api_1"
+
+
+@pytest.mark.parametrize("value", ['""', '"bad:name"', '"bad name"', '"-bad"',
+                                    '"' + "x" * 65 + '"', "99"])
+def test_invalid_service_name(tmp_path: Path, value: str) -> None:
+    path = tmp_path / "config.toml"
+    _write_config(path)
+    path.write_text(path.read_text().replace('mcp_path = "/mcp"',
+                                              f'mcp_path = "/mcp"\nservice_name = {value}'))
+    with pytest.raises(ValueError, match="server.service_name"):
+        load_config(path)
 
 
 @pytest.mark.parametrize(

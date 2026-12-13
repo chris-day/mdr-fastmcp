@@ -1,3 +1,5 @@
+import logging
+import re
 import signal
 import socket
 import subprocess
@@ -9,6 +11,7 @@ from types import SimpleNamespace
 import httpx
 import pytest
 from fastmcp import Client
+from uvicorn.logging import AccessFormatter, DefaultFormatter
 
 from mdr_fastmcp.config import AppConfig
 from mdr_fastmcp.indexer import sync_directory
@@ -97,6 +100,21 @@ def test_startup_report_and_graceful_listener_return(
     assert "Starting HTTP listener on 127.0.0.1:8446/mcp" in output
     assert "MCP server stopped." in output
     assert calls[0][1]["port"] == 8446
+    assert calls[0][1]["log_config"]["formatters"]["default"]["fmt"].startswith("mdr-fastmcp:")
+
+
+def test_uvicorn_startup_log_exact_format() -> None:
+    config = entry.uvicorn_log_config("mdr-fastmcp")
+    startup = logging.LogRecord("uvicorn.error", logging.INFO, "", 0,
+                                "Started server process [%d]", (101900,), None)
+    default = DefaultFormatter(fmt=config["formatters"]["default"]["fmt"], use_colors=False)
+    assert default.format(startup) == "mdr-fastmcp:INFO:     Started server process [101900]"
+    error = logging.LogRecord("uvicorn.error", logging.ERROR, "", 0, "Startup failed", (), None)
+    assert default.format(error).startswith("mdr-fastmcp:ERROR:")
+    access = AccessFormatter(fmt=config["formatters"]["access"]["fmt"], use_colors=False)
+    request = logging.LogRecord("uvicorn.access", logging.INFO, "", 0, '%s - "%s %s HTTP/%s" %d',
+                                ("127.0.0.1:5000", "GET", "/mcp", "1.1", 200), None)
+    assert access.format(request).startswith("mdr-fastmcp:INFO:     127.0.0.1:5000")
 
 
 def test_startup_heartbeat_can_be_disabled(capsys: pytest.CaptureFixture[str]) -> None:
@@ -130,6 +148,7 @@ allowed_roots = ["{source}"]
 db_path = "index.db"
 source_revision = "test"
 [server]
+service_name = "mdr-fastmcp"
 host = "127.0.0.1"
 port = {port}
 mcp_path = "/mcp"
@@ -160,6 +179,8 @@ max_chunk_chars = 12000
         assert proc.returncode in (0, 130)
         assert "Index ready: 1 file; 1 updated; 0 deleted" in stderr
         assert "Starting HTTP listener" in stderr
+        assert any(re.fullmatch(r"mdr-fastmcp:INFO:     Started server process \[\d+\]", line)
+                   for line in stderr.splitlines())
         assert "Traceback" not in stderr
         assert "MCP server stopped." in stderr or "Interrupted; MCP server stopped." in stderr
     finally:
