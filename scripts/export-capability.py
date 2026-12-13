@@ -16,7 +16,7 @@ from pathlib import Path
 from fastmcp import Client
 from mdr_fastmcp.config import load_config
 from mdr_fastmcp.db import open_db
-from mdr_fastmcp.diagrams import EXTRACTION_VERSION, digest, inventory_summary, list_diagrams
+from mdr_fastmcp.diagrams import digest, inventory_summary, list_diagrams
 from mdr_fastmcp.server import build_mcp
 
 
@@ -43,6 +43,7 @@ def main() -> int:
     folder.mkdir(parents=True, exist_ok=True)
     with closing(open_db(cfg.mdr.db_path)) as conn:
         summary = inventory_summary(conn)
+        extraction_version = conn.execute("SELECT extraction_version FROM index_state WHERE singleton=1").fetchone()[0]
         page = list_diagrams(conn, limit=200)
         items = list(page["items"])
         while page["next_cursor"]:
@@ -61,7 +62,7 @@ def main() -> int:
     if source != indexed:
         raise RuntimeError("Source manifest differs from indexed snapshot; reindex first")
     computed_snapshot = digest("\n".join(f"{key}:{value}" for key, value in sorted(source.items()))
-                               + "\n" + EXTRACTION_VERSION)
+                               + "\n" + extraction_version.replace(";", "\n"))
     if computed_snapshot != summary["snapshot_id"]:
         raise RuntimeError("Index snapshot digest does not match source manifest")
     manifest = {"snapshot_id": summary["snapshot_id"], "source_revision": cfg.mdr.source_revision,

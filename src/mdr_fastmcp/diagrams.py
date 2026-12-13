@@ -15,6 +15,9 @@ import uuid
 from collections import Counter
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
+
+from .metadata import release_metadata
 
 EXTRACTION_VERSION = "mdr-diagrams-1.0.0"
 PLANTUML_VERSION = "1.2026.2"
@@ -36,8 +39,7 @@ def new_id(kind: str) -> str:
 
 
 def publication_release(rel_path: str) -> str | None:
-    match = re.search(r"(20\d{2}(?:[_-]20\d{2})?)", rel_path)
-    return match.group(1).replace("_", "-") if match else None
+    return release_metadata(rel_path)["value"]
 
 
 def scan_blocks(text: str) -> list[dict[str, Any]]:
@@ -206,7 +208,7 @@ def list_diagrams(conn: sqlite3.Connection, *, document_id: str | None = None,
                   diagram_type: str | None = None, query: str | None = None,
                   participant: str | None = None, message: str | None = None,
                   cursor: str | None = None, limit: int = 50,
-                  snapshot_id: str | None = None) -> dict[str, Any]:
+                  snapshot_id: str | None = None, citation_base_url: str | None = None) -> dict[str, Any]:
     if type(limit) is not int or not 1 <= limit <= 200:
         raise ValueError("limit must be between 1 and 200")
     current = snapshot(conn)
@@ -215,12 +217,17 @@ def list_diagrams(conn: sqlite3.Connection, *, document_id: str | None = None,
     filters = {"document_id": document_id, "section_id": section_id, "domain": domain,
                "diagram_type": diagram_type, "query": query, "participant": participant, "message": message}
     offset = _cursor_decode(cursor, current, filters) if cursor else 0
-    rows = conn.execute("SELECT d.*, i.status AS identity_status FROM mdr_diagrams d "
+    rows = conn.execute("SELECT d.*, i.status AS identity_status, doc.metadata_json, "
+                        "assess.syntax_status AS assessed_syntax_status FROM mdr_diagrams d "
                         "JOIN identity_registry i ON i.logical_id=d.diagram_id "
+                        "JOIN mdr_documents doc ON doc.document_id=d.document_id "
+                        "LEFT JOIN mdr_diagram_assessments assess ON assess.diagram_id=d.diagram_id "
+                        "AND assess.diagram_revision=d.diagram_revision AND assess.validator_version='1.2026.2' "
+                        "AND assess.policy_version='SANDBOX-v1' "
                         "ORDER BY d.rel_path, d.line_start, d.diagram_id").fetchall()
     if snapshot(conn) != current:
         raise ValueError("STALE_SNAPSHOT")
-    items = [record(row) for row in rows]
+    items = [record(row, citation_base_url) for row in rows]
     if document_id:
         items = [i for i in items if i["document_id"] == document_id]
     if section_id:
@@ -242,21 +249,27 @@ def list_diagrams(conn: sqlite3.Connection, *, document_id: str | None = None,
             "total": total, "complete": True, "errors": []}
 
 
-def record(row: sqlite3.Row) -> dict[str, Any]:
+def record(row: sqlite3.Row, citation_base_url: str | None = None) -> dict[str, Any]:
     raw = row["raw_plantuml"]
     parsed = parse(raw)
     assessment = validate(raw, row["diagnostic"])
+    if "assessed_syntax_status" in row.keys() and row["assessed_syntax_status"] is not None:
+        assessment["syntax_status"] = row["assessed_syntax_status"]
     rel_path = row["rel_path"]
+    metadata = json.loads(row["metadata_json"]) if row["metadata_json"] else {}
+    locator = f"/diagram/{quote(row['diagram_id'], safe='')}"
     return {"diagram_id": row["diagram_id"], "diagram_revision": row["diagram_revision"],
             "document_id": row["document_id"], "section_id": row["section_id"],
             "observed_section_row_id": row["section_row_id"], "rel_path": rel_path,
             "heading_path": row["heading_path"], "title": row["heading_path"].split(" > ")[-1],
             "block_ordinal": row["block_ordinal"],
             "source_locator": {"line_start": row["line_start"], "line_end": row["line_end"]},
-            "citation_url": f"/diagram/{row['diagram_id']}",
+            "citation_url": citation_base_url.rstrip("/") + locator if citation_base_url else locator,
             "raw_plantuml": raw, "plantuml_sha256": row["plantuml_sha256"],
             "publication_release": row["publication_release"], "source_revision": row["source_revision"],
-            "business_domain": "UNKNOWN", "domain_assignment_method": "none",
+            "release_metadata": metadata,
+            "business_domain": metadata.get("business_domain", "UNKNOWN"),
+            "domain_assignment_method": metadata.get("domain_assignment_method", "NOT_ASSESSED"),
             "source_asset_id": None, "original_asset_status": "UNAVAILABLE",
             "diagram_type": parsed["diagram_type"], "classification_status": parsed["classification_status"],
             "identity_status": row["identity_status"],
@@ -271,24 +284,36 @@ def record(row: sqlite3.Row) -> dict[str, Any]:
                            "original_image_validated": False}}
 
 
-def get_diagram(conn: sqlite3.Connection, diagram_id: str, revision: str | None = None) -> dict[str, Any]:
-    row = conn.execute("SELECT d.*, i.status AS identity_status FROM mdr_diagrams d "
+def get_diagram(conn: sqlite3.Connection, diagram_id: str, revision: str | None = None,
+                citation_base_url: str | None = None) -> dict[str, Any]:
+    row = conn.execute("SELECT d.*, i.status AS identity_status, doc.metadata_json, "
+                       "assess.syntax_status AS assessed_syntax_status FROM mdr_diagrams d "
                        "JOIN identity_registry i ON i.logical_id=d.diagram_id "
+                       "JOIN mdr_documents doc ON doc.document_id=d.document_id "
+                       "LEFT JOIN mdr_diagram_assessments assess ON assess.diagram_id=d.diagram_id "
+                       "AND assess.diagram_revision=d.diagram_revision AND assess.validator_version='1.2026.2' "
+                       "AND assess.policy_version='SANDBOX-v1' "
                        "WHERE d.diagram_id=?", (diagram_id,)).fetchone()
     if row is None:
         raise ValueError("DIAGRAM_NOT_FOUND_OR_STALE")
     if revision is not None and revision != row["diagram_revision"]:
         raise ValueError("DIAGRAM_REVISION_UNAVAILABLE")
-    return record(row)
+    return record(row, citation_base_url)
 
 
-def inventory_summary(conn: sqlite3.Connection, domain: str | None = None, snapshot_id: str | None = None) -> dict[str, Any]:
+def inventory_summary(conn: sqlite3.Connection, domain: str | None = None,
+                      snapshot_id: str | None = None, citation_base_url: str | None = None) -> dict[str, Any]:
     current = snapshot(conn)
     if snapshot_id is not None and snapshot_id != current:
         raise ValueError("STALE_SNAPSHOT")
     documents = [dict(r) for r in conn.execute("SELECT * FROM mdr_documents ORDER BY rel_path")]
-    diagrams = [record(r) for r in conn.execute("SELECT d.*, i.status AS identity_status "
+    diagrams = [record(r, citation_base_url) for r in conn.execute("SELECT d.*, i.status AS identity_status, doc.metadata_json, "
+                                         "assess.syntax_status AS assessed_syntax_status "
                                          "FROM mdr_diagrams d JOIN identity_registry i ON i.logical_id=d.diagram_id "
+                                         "JOIN mdr_documents doc ON doc.document_id=d.document_id "
+                                         "LEFT JOIN mdr_diagram_assessments assess ON assess.diagram_id=d.diagram_id "
+                                         "AND assess.diagram_revision=d.diagram_revision AND assess.validator_version='1.2026.2' "
+                                         "AND assess.policy_version='SANDBOX-v1' "
                                          "ORDER BY d.rel_path, d.line_start")]
     if snapshot(conn) != current:
         raise ValueError("STALE_SNAPSHOT")
@@ -307,4 +332,5 @@ def inventory_summary(conn: sqlite3.Connection, domain: str | None = None, snaps
             "by_type": dict(sorted(by_type.items())), "by_syntax_status": dict(sorted(by_status.items())),
             "by_publication_release": dict(sorted(by_release.items())),
             "by_original_asset_status": dict(sorted(by_asset.items())),
-            "by_domain": {"UNKNOWN": len(diagrams)}, "complete": True, "errors": []}
+            "by_domain": dict(sorted(Counter(d["business_domain"] for d in diagrams).items())),
+            "complete": True, "errors": []}

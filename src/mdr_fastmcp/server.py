@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import sqlite3
@@ -11,7 +12,7 @@ import threading
 import time
 from contextlib import closing
 from pathlib import Path, PurePosixPath
-from typing import Annotated
+from typing import Annotated, Literal
 from urllib.parse import quote
 
 import uvicorn
@@ -23,7 +24,7 @@ from starlette.responses import PlainTextResponse, Response
 from .config import AppConfig, load_config
 from .db import open_db
 from .indexer import sync_directory
-from . import diagrams
+from . import diagrams, business_processes as processes
 
 
 class StartupProgress:
@@ -77,7 +78,7 @@ def citation_url(cfg: AppConfig, rel_path: str, section_id: int) -> str:
 
 def resolve_mdr_file(cfg: AppConfig, rel_path: str) -> Path:
     path = PurePosixPath(rel_path)
-    if not rel_path or path.is_absolute() or any(part in (".", "..") for part in rel_path.split("/")):
+    if not rel_path or "://" in rel_path or path.is_absolute() or any(part in (".", "..") for part in rel_path.split("/")):
         raise ValueError("rel_path must be a relative Markdown path without traversal")
     if "\\" in rel_path or path.suffix != ".md":
         raise ValueError("rel_path must name a .md file using forward slashes")
@@ -215,7 +216,8 @@ def build_mcp(cfg: AppConfig) -> FastMCP:
         with closing(open_db(cfg.mdr.db_path)) as conn:
             return diagrams.list_diagrams(conn, document_id=document_id, section_id=section_id,
                                           domain=domain, diagram_type=diagram_type, cursor=cursor,
-                                          limit=limit, snapshot_id=snapshot_id)
+                                          limit=limit, snapshot_id=snapshot_id,
+                                          citation_base_url=cfg.server.citation_base_url)
 
     @mcp.tool
     async def search_diagrams(query: str, participant: str | None = None, message: str | None = None,
@@ -228,13 +230,14 @@ def build_mcp(cfg: AppConfig) -> FastMCP:
         with closing(open_db(cfg.mdr.db_path)) as conn:
             return diagrams.list_diagrams(conn, query=query, participant=participant, message=message,
                                           diagram_type=diagram_type, domain=domain, cursor=cursor,
-                                          limit=limit, snapshot_id=snapshot_id)
+                                          limit=limit, snapshot_id=snapshot_id,
+                                          citation_base_url=cfg.server.citation_base_url)
 
     @mcp.tool
     async def get_diagram(diagram_id: str, diagram_revision: str | None = None) -> dict:
         """Return a diagram's exact raw PlantUML and documentary source locator."""
         with closing(open_db(cfg.mdr.db_path)) as conn:
-            return diagrams.get_diagram(conn, diagram_id, diagram_revision)
+            return diagrams.get_diagram(conn, diagram_id, diagram_revision, cfg.server.citation_base_url)
 
     @mcp.tool
     async def parse_diagram(diagram_id: str, diagram_revision: str | None = None) -> dict:
@@ -310,7 +313,80 @@ def build_mcp(cfg: AppConfig) -> FastMCP:
     async def get_inventory_summary(snapshot_id: str | None = None, domain: str | None = None) -> dict:
         """Count all indexed documents, including zero-diagram documents, and diagram statuses."""
         with closing(open_db(cfg.mdr.db_path)) as conn:
-            return diagrams.inventory_summary(conn, domain, snapshot_id)
+            return diagrams.inventory_summary(conn, domain, snapshot_id, cfg.server.citation_base_url)
+
+    @mcp.tool
+    async def list_business_processes(
+        document_id: str | None = None, domain: str | None = None,
+        classification: Literal["BUSINESS_PROCESS", "PROCESS_GROUP", "BUSINESS_ACTIVITY", "BUSINESS_TRANSACTION",
+                                "SCENARIO", "USE_CASE_UNCLASSIFIED", "OTHER", "UNKNOWN"] | None = None,
+        scope: Literal["IN_SCOPE", "OUT_OF_SCOPE", "CONTEXT_ONLY", "MIXED", "UNKNOWN"] | None = None,
+        cursor: str | None = None, limit: Annotated[int, Field(ge=1, le=200)] = 50,
+        snapshot_id: str | None = None) -> dict:
+        """List persistent MDR process occurrences with snapshot-bound cursor pagination."""
+        with closing(open_db(cfg.mdr.db_path)) as conn:
+            return processes.list_processes(conn, document_id=document_id, domain=domain,
+                                            classification=classification, scope=scope, cursor=cursor,
+                                            limit=limit, snapshot_id=snapshot_id,
+                                            citation_base_url=cfg.server.citation_base_url)
+
+    @mcp.tool
+    async def search_business_processes(
+        query: str, document_id: str | None = None, domain: str | None = None,
+        classification: Literal["BUSINESS_PROCESS", "PROCESS_GROUP", "BUSINESS_ACTIVITY", "BUSINESS_TRANSACTION",
+                                "SCENARIO", "USE_CASE_UNCLASSIFIED", "OTHER", "UNKNOWN"] | None = None,
+        scope: Literal["IN_SCOPE", "OUT_OF_SCOPE", "CONTEXT_ONLY", "MIXED", "UNKNOWN"] | None = None,
+        cursor: str | None = None, limit: Annotated[int, Field(ge=1, le=200)] = 50,
+        snapshot_id: str | None = None) -> dict:
+        """Search source labels, normalised labels and scoped definition assertions."""
+        if not query.strip():
+            raise ValueError("query must not be blank")
+        with closing(open_db(cfg.mdr.db_path)) as conn:
+            return processes.list_processes(conn, query=query, document_id=document_id, domain=domain,
+                                            classification=classification, scope=scope, cursor=cursor,
+                                            limit=limit, snapshot_id=snapshot_id,
+                                            citation_base_url=cfg.server.citation_base_url)
+
+    @mcp.tool
+    async def get_business_process(business_process_id: str, process_revision: str | None = None) -> dict:
+        """Read an exact persistent MDR process occurrence and its documentary evidence."""
+        with closing(open_db(cfg.mdr.db_path)) as conn:
+            return processes.get_process(conn, business_process_id, process_revision,
+                                         cfg.server.citation_base_url)
+
+    @mcp.tool
+    async def get_business_process_hierarchy(
+        business_process_id: str, direction: Literal["both", "in", "out"] = "both",
+        depth: Annotated[int, Field(ge=0, le=10)] = 2,
+        limit: Annotated[int, Field(ge=1, le=500)] = 100) -> dict:
+        """Traverse source-local typed process relations with cycle and result bounds."""
+        with closing(open_db(cfg.mdr.db_path)) as conn:
+            return processes.hierarchy(conn, business_process_id, direction, depth, limit,
+                                       cfg.server.citation_base_url)
+
+    @mcp.tool
+    async def get_business_process_activities(
+        business_process_id: str, cursor: str | None = None,
+        limit: Annotated[int, Field(ge=1, le=200)] = 50) -> dict:
+        """List explicitly associated documentary activity headings and their evidence."""
+        with closing(open_db(cfg.mdr.db_path)) as conn:
+            return processes.linked_items(conn, business_process_id, "activities", cursor, limit,
+                                          cfg.server.citation_base_url)
+
+    @mcp.tool
+    async def get_business_process_transactions(
+        business_process_id: str, cursor: str | None = None,
+        limit: Annotated[int, Field(ge=1, le=200)] = 50) -> dict:
+        """List explicitly associated documentary transaction headings and their evidence."""
+        with closing(open_db(cfg.mdr.db_path)) as conn:
+            return processes.linked_items(conn, business_process_id, "transactions", cursor, limit,
+                                          cfg.server.citation_base_url)
+
+    @mcp.tool
+    async def get_business_process_inventory_summary(snapshot_id: str | None = None) -> dict:
+        """Count process occurrences and assessed documents, including zero-process documents."""
+        with closing(open_db(cfg.mdr.db_path)) as conn:
+            return processes.summary(conn, snapshot_id)
 
     @mcp.tool
     async def resolve_section(section_id: str) -> dict:
@@ -363,6 +439,16 @@ def build_mcp(cfg: AppConfig) -> FastMCP:
             return PlainTextResponse("Diagram not found or stale", status_code=404)
         return Response(item["raw_plantuml"], media_type="text/plain; charset=utf-8",
                         headers={"ETag": item["plantuml_sha256"]})
+
+    @mcp.custom_route("/process/{business_process_id:path}", methods=["GET"])
+    async def get_process_citation(request: Request) -> Response:
+        try:
+            with closing(open_db(cfg.mdr.db_path)) as conn:
+                item = processes.get_process(conn, request.path_params["business_process_id"],
+                                             citation_base_url=cfg.server.citation_base_url)
+        except ValueError:
+            return PlainTextResponse("Business Process not found or stale", status_code=404)
+        return Response(json.dumps(item, ensure_ascii=False), media_type="application/json")
 
     return mcp
 

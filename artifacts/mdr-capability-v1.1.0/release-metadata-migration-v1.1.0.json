@@ -1,0 +1,1536 @@
+{
+  "snapshot_id": "b704c66551ccc1ef34db5f9cc4e8f8ee912c869a4300a6ed5423f849393edbb4",
+  "changes": [
+    {
+      "rel_path": "Guarantees_Final_MDR_Part1_March2013.md",
+      "previous_value": "2013",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "March 2013",
+        "candidates": [
+          {
+            "value": "March 2013",
+            "kind": "DOCUMENT_DATE",
+            "method": "source_header"
+          },
+          {
+            "value": "March 2013",
+            "kind": "DOCUMENT_DATE",
+            "method": "filename"
+          }
+        ],
+        "message_set": "Demand Guarantees and Standby Letters of Credit",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDR1_Benchmark_Reporting_v1.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "November 2018",
+        "candidates": [
+          {
+            "value": "November 2018",
+            "kind": "DOCUMENT_DATE",
+            "method": "source_header"
+          }
+        ],
+        "message_set": "BMR Administrator and Benchmark Reporting",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPART1_FactoringServices_2015_04_24.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "CANDIDATE",
+        "value": "2015-04-24",
+        "candidates": [
+          {
+            "value": "2015-04-24",
+            "kind": "DOCUMENT_DATE",
+            "method": "filename"
+          }
+        ],
+        "message_set": "Factoring Services",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_ATICA_v5_March2026_v2_1.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025",
+        "candidates": [
+          {
+            "value": "2025",
+            "kind": "YEAR_CANDIDATE",
+            "method": "source_header"
+          },
+          {
+            "value": "March 2026",
+            "kind": "DOCUMENT_DATE",
+            "method": "filename"
+          }
+        ],
+        "message_set": "Acquirer to Issuer Card Messages (ATICA) v.5 \u2013 Fast Track Maintenance 2025",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_ATMInterfaceAndManagement_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "ATM Interface for Transaction Processing and ATM Management - Maintenance 2025 - 2026",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_AccountSwitching_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Account Switching - Maintenance 2025-2026",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_AuthoritiesFinancialInvestigations_2023_2024_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2023-2024",
+        "candidates": [
+          {
+            "value": "2023-2024",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2023",
+            "cycle_end": "2024"
+          },
+          {
+            "value": "2023-2024",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2023",
+            "cycle_end": "2024"
+          }
+        ],
+        "message_set": "Authorities Financial Investigations",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_BankAccountManagement_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Bank Account Management - Maintenance 2025-2026",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_BankServicesBilling_2023_2024_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2023-2024",
+        "candidates": [
+          {
+            "value": "2023-2024",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2023",
+            "cycle_end": "2024"
+          },
+          {
+            "value": "2023-2024",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2023",
+            "cycle_end": "2024"
+          }
+        ],
+        "message_set": "Bank Services Billing - Maintenance 2023-2024",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_BankToCustomerCashManagement_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Bank-to-Customer Cash Management -",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_BuyerProtection_v1.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "UNKNOWN",
+        "value": null,
+        "candidates": [],
+        "message_set": "Buyer Protection",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CAPE_caaa_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Card Payments Exchanges - Acceptor to Acquirer - Maintenance 2025 - 2026",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CAPE_casp_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Retailer Protocol - Sale to POI Card Transactions (CASP) - Maintenance 2025-2026",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CAPE_catm_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Card Payments Exchanges (CAPE) - Terminal Management - Maintenance 2025-2026",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CCPSupervisoryReporting_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Central Counterparty (CCP) Supervisory Reporting - Maintenance 2025 \u2013 2026",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CSDRBuyInReporting_2024_2025_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "CANDIDATE",
+        "value": "2024-2025",
+        "candidates": [
+          {
+            "value": "2024-2025",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2024",
+            "cycle_end": "2025"
+          }
+        ],
+        "message_set": "CSDR Buy In Reporting",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CashDepositOrWithdrawalRequest_v1.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "UNKNOWN",
+        "value": null,
+        "candidates": [],
+        "message_set": "Cash Deposit or Withdrawal Request",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CashManagement_2024_2025_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2024-2025",
+        "candidates": [
+          {
+            "value": "2024-2025",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2024",
+            "cycle_end": "2025"
+          },
+          {
+            "value": "2024-2025",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2024",
+            "cycle_end": "2025"
+          }
+        ],
+        "message_set": "Cash Management - Maintenance 2024 - 2025",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CentralCounterPartySecuritiesClearing_Maintenance_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Central Counterparty (CCP) Securities Clearing - Maintenance 2025 - 2026",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_ChargesManagement_2024_2025_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2024-2025",
+        "candidates": [
+          {
+            "value": "2024-2025",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2024",
+            "cycle_end": "2025"
+          },
+          {
+            "value": "2024-2025",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2024",
+            "cycle_end": "2025"
+          }
+        ],
+        "message_set": "Charges Management - Maintenance 2024 - 2025",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_ChequesManagement_2023_2024_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2023-2024",
+        "candidates": [
+          {
+            "value": "2023-2024",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2023",
+            "cycle_end": "2024"
+          },
+          {
+            "value": "2023-2024",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2023",
+            "cycle_end": "2024"
+          }
+        ],
+        "message_set": "Cheques Management - Maintenance 2023 - 2024",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_ConsolidatedTapeProviderDataReporting_v1.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "UNKNOWN",
+        "value": null,
+        "candidates": [],
+        "message_set": "Consolidated Tape Provider Data Reporting (Transmission and Dissemination)",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CorporateActions_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Corporate Actions - Maintenance 2025-2026",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CreditorPaymentActivationRequest_2025_2026_v2_1.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Creditor Payment Activation Request - Maintenance 2025 - 2026",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_CrossBorderTransactionsCurrencyControlReporting_2023_2024_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2023-2024",
+        "candidates": [
+          {
+            "value": "2023-2024",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2023",
+            "cycle_end": "2024"
+          },
+          {
+            "value": "2023-2024",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2023",
+            "cycle_end": "2024"
+          }
+        ],
+        "message_set": "Cross-border Transactions Currency Control Reporting - Maintenance 2023 - 2024",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_ESAP_Metadata_Reporting_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "UNKNOWN",
+        "value": null,
+        "candidates": [],
+        "message_set": "European Single Access Point Metadata Reporting",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_ExceptionsAndInvestigationsModernisation_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Exceptions and Investigations Modernisation - Maintenance 2025 - 2026",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_ExceptionsAndInvestigations_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Exceptions and Investigations",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_FITRR_TradeRepositoryReporting_May2024_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "CANDIDATE",
+        "value": "May 2024",
+        "candidates": [
+          {
+            "value": "May 2024",
+            "kind": "DOCUMENT_DATE",
+            "method": "filename"
+          }
+        ],
+        "message_set": "Financial Instruments and Transactions Regulatory Reporting (Trade Repository Reporting)",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_FITRR_TransactionAndFinancialInstrumentsDataReporting_FastTrackMaintenance2025_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025",
+        "candidates": [
+          {
+            "value": "2025",
+            "kind": "YEAR_CANDIDATE",
+            "method": "source_header"
+          }
+        ],
+        "message_set": "Financial Instruments and Transactions Regulatory Reporting (Transactions and Financial Instruments Data Reporting) - Fast Track Maintenance 2025",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_FXPostTradeConfirmation_2024_2025_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2024-2025",
+        "candidates": [
+          {
+            "value": "2024-2025",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2024",
+            "cycle_end": "2025"
+          },
+          {
+            "value": "2024-2025",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2024",
+            "cycle_end": "2025"
+          }
+        ],
+        "message_set": "FX Post-Trade Confirmation - Maintenance 2024 - 2025",
+        "message_set_method": "source_header",
+        "business_domain": "FX Post-Trade Confirmation",
+        "domain_assignment_method": "business_areas_table"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_FXPostTradeTradeCapture_2024_2025_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2024-2025",
+        "candidates": [
+          {
+            "value": "2024-2025",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2024",
+            "cycle_end": "2025"
+          },
+          {
+            "value": "2024-2025",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2024",
+            "cycle_end": "2025"
+          }
+        ],
+        "message_set": "FX Post-Trade Trade Capture - Maintenance 2024 - 2025",
+        "message_set_method": "source_header",
+        "business_domain": "FX Post-Trade Trade Capture",
+        "domain_assignment_method": "business_areas_table"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_GeneralMeeting_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "ISO20022",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_InvestmentFunds_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Investment Funds \u2013 Maintenance 2025-2026",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_InvoiceTaxReport_v1.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "October 2016",
+        "candidates": [
+          {
+            "value": "October 2016",
+            "kind": "DOCUMENT_DATE",
+            "method": "source_header"
+          }
+        ],
+        "message_set": "Invoice Tax Report",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_IssuersAgentsCommunication_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "ISO20022",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_MMSR_Maintenance_2017_v1.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "May 2017",
+        "candidates": [
+          {
+            "value": "May 2017",
+            "kind": "DOCUMENT_DATE",
+            "method": "source_header"
+          },
+          {
+            "value": "2017",
+            "kind": "YEAR_CANDIDATE",
+            "method": "filename"
+          }
+        ],
+        "message_set": "Money Market Statistical Reporting (MMSR)",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_MarketClaims_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "ISO20022",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_MultilateralSettlement_2023_2024_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2023-2024",
+        "candidates": [
+          {
+            "value": "2023-2024",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2023",
+            "cycle_end": "2024"
+          },
+          {
+            "value": "2023-2024",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2023",
+            "cycle_end": "2024"
+          }
+        ],
+        "message_set": "Multilateral Settlement - Maintenance 2023 - 2024",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_NotificationOfCorrespondence_v1.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "UNKNOWN",
+        "value": null,
+        "candidates": [],
+        "message_set": "Notification Of Correspondence",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_NotificationToReceive_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Notification to Receive",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_Order_Book_Data_Reporting_Aug2023_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "UNKNOWN",
+        "value": null,
+        "candidates": [],
+        "message_set": "Order Book Data Reporting",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_PaymentTracking_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Payment Tracking - Maintenance 2025-2026",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_PaymentsClearingAndSettlement_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Payments Clearing and Settlement - Maintenance 2025-2026",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_PaymentsInitiation_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Payments Initiation - Maintenance 2025-2026",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_PaymentsMandates_2023_2024_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2023-2024",
+        "candidates": [
+          {
+            "value": "2023-2024",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2023",
+            "cycle_end": "2024"
+          },
+          {
+            "value": "2023-2024",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2023",
+            "cycle_end": "2024"
+          }
+        ],
+        "message_set": "Payments Mandates - Maintenance 2023 - 2024",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_PostTradeForeignExchange_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Post Trade Foreign Exchange Messages -Maintenance 2025 - 2026",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_PostTradeMatching_2024_2025_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2024-2025",
+        "candidates": [
+          {
+            "value": "2024-2025",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2024",
+            "cycle_end": "2025"
+          },
+          {
+            "value": "2024-2025",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2024",
+            "cycle_end": "2025"
+          }
+        ],
+        "message_set": "Post Trade Matching - Maintenance 2024 - 2025",
+        "message_set_method": "source_header",
+        "business_domain": "Post-Trade Matching",
+        "domain_assignment_method": "business_areas_table"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_RequestToPayService_2023_2024_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2023-2024",
+        "candidates": [
+          {
+            "value": "2023-2024",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2023",
+            "cycle_end": "2024"
+          },
+          {
+            "value": "2023-2024",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2023",
+            "cycle_end": "2024"
+          }
+        ],
+        "message_set": "Request To Pay (RTP) Service - Maintenance 2023-2024",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_SSI_v1.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "May 2016",
+        "candidates": [
+          {
+            "value": "May 2016",
+            "kind": "DOCUMENT_DATE",
+            "method": "source_header"
+          }
+        ],
+        "message_set": "Standing Settlement Instructions for Securities, Payments and FX",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_SecuritiesMarketsRegulatoryReporting_SettlementFails_v4.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "January 2020",
+        "candidates": [
+          {
+            "value": "January 2020",
+            "kind": "DOCUMENT_DATE",
+            "method": "source_header"
+          }
+        ],
+        "message_set": "Securities Markets Regulatory Reporting",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_SecuritiesMarketsRegulatoryReporting_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "October 2018",
+        "candidates": [
+          {
+            "value": "October 2018",
+            "kind": "DOCUMENT_DATE",
+            "method": "source_header"
+          }
+        ],
+        "message_set": "Securities Markets Regulatory Reporting -",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_SettlementAndReconciliation_2021_2022.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "CANDIDATE",
+        "value": "2021-2022",
+        "candidates": [
+          {
+            "value": "2021-2022",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2021",
+            "cycle_end": "2022"
+          }
+        ],
+        "message_set": "Settlement and Reconciliation",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_SettlementAndReconciliation_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Settlement and Reconciliation - Maintenance 2025 - 2026",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_ShareholderIdentificationDisclosure_2023_2024_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2023-2024",
+        "candidates": [
+          {
+            "value": "2023-2024",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2023",
+            "cycle_end": "2024"
+          },
+          {
+            "value": "2023-2024",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2023",
+            "cycle_end": "2024"
+          }
+        ],
+        "message_set": "Shareholder Identification Disclosure - Maintenance 2023-2024",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_StandAloneRemittanceAdvice_2025_2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2025-2026",
+        "candidates": [
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          },
+          {
+            "value": "2025-2026",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2025",
+            "cycle_end": "2026"
+          }
+        ],
+        "message_set": "Stand-Alone Remittance Advice - Maintenance 2025-2026",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_T2_T2S_Consolidation_Calendar_RefData_v3.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "UNKNOWN",
+        "value": null,
+        "candidates": [],
+        "message_set": "T2-T2S Consolidation - Calendar Reference Data",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_TransparencyOfHoldings_2016_2017_v3.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2016-2017",
+        "candidates": [
+          {
+            "value": "2016-2017",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2016",
+            "cycle_end": "2017"
+          },
+          {
+            "value": "2016-2017",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2016",
+            "cycle_end": "2017"
+          }
+        ],
+        "message_set": "Transparency of Holdings",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MDRPart1_TripartyCollateralManagement_v1.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "UNKNOWN",
+        "value": null,
+        "candidates": [],
+        "message_set": "Triparty Collateral Management",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_MUG_ATICA_v5_Feb2026_v2.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "UNKNOWN",
+        "value": null,
+        "candidates": [],
+        "message_set": "ISO20022",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "ISO20022_SecuritiesFinancingTransactionRegulatoryReporting_MDRPart1_v1.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "UNKNOWN",
+        "value": null,
+        "candidates": [],
+        "message_set": "Securities Financing Transaction Reporting",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "InvoiceFinancingRequest_MDR_Part1_October_2007.md",
+      "previous_value": "2007",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "October 2007",
+        "candidates": [
+          {
+            "value": "October 2007",
+            "kind": "DOCUMENT_DATE",
+            "method": "source_header"
+          },
+          {
+            "value": "October 2007",
+            "kind": "DOCUMENT_DATE",
+            "method": "filename"
+          }
+        ],
+        "message_set": "Invoice Financing Request",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "Total_Portfolio_Valuation_Statement_Reporting_MRD_Part1_October_2011.md",
+      "previous_value": "2011",
+      "current": {
+        "status": "CANDIDATE",
+        "value": "October 2011",
+        "candidates": [
+          {
+            "value": "October 2011",
+            "kind": "DOCUMENT_DATE",
+            "method": "filename"
+          }
+        ],
+        "message_set": "Total Portfolio Valuation Report",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    },
+    {
+      "rel_path": "iso20022_mdrpart1_collateralmanagement_2021_2022.md",
+      "previous_value": "2002",
+      "current": {
+        "status": "SOURCE_DOCUMENTED",
+        "value": "2021-2022",
+        "candidates": [
+          {
+            "value": "2021-2022",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "source_header",
+            "cycle_start": "2021",
+            "cycle_end": "2022"
+          },
+          {
+            "value": "2021-2022",
+            "kind": "MAINTENANCE_CYCLE",
+            "method": "filename",
+            "cycle_start": "2021",
+            "cycle_end": "2022"
+          }
+        ],
+        "message_set": "Collateral Management - Maintenance 2021 - 2022",
+        "message_set_method": "source_header",
+        "business_domain": "UNKNOWN",
+        "domain_assignment_method": "NOT_ASSESSED"
+      }
+    }
+  ]
+}

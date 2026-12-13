@@ -1,0 +1,497 @@
+{
+  "contract_version": "1.1.0",
+  "snapshot_id": "b704c66551ccc1ef34db5f9cc4e8f8ee912c869a4300a6ed5423f849393edbb4",
+  "total_documents": 65,
+  "total_process_occurrences": 425,
+  "documented": 356,
+  "candidate": 60,
+  "ambiguous": 9,
+  "by_classification": {
+    "BUSINESS_ACTIVITY": 1,
+    "BUSINESS_PROCESS": 407,
+    "PROCESS_GROUP": 9,
+    "USE_CASE_UNCLASSIFIED": 8
+  },
+  "by_scope": {
+    "CONTEXT_ONLY": 7,
+    "IN_SCOPE": 354,
+    "OUT_OF_SCOPE": 8,
+    "UNKNOWN": 56
+  },
+  "by_domain": {
+    "FX Post-Trade Confirmation": 6,
+    "FX Post-Trade Trade Capture": 4,
+    "Post-Trade Matching": 7,
+    "UNKNOWN": 408
+  },
+  "by_assessment_status": {
+    "ASSESSED": 60,
+    "NO_PROCESSES_FOUND_AFTER_ASSESSMENT": 5
+  },
+  "missing_fields": {
+    "definition": 166,
+    "trigger": 217,
+    "preconditions": 197,
+    "postconditions": 197,
+    "roles": 203
+  },
+  "documents": [
+    {
+      "document_id": "mdr:document:v2:e904f46d677a494182c8cb246164d26d",
+      "rel_path": "Guarantees_Final_MDR_Part1_March2013.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 5,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:12277e3c142a49a6bd0b22e68d4d1aec",
+      "rel_path": "ISO20022_MDR1_Benchmark_Reporting_v1.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 3,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:7bf8c2590cc94bedb1e7c0c0e7691b8b",
+      "rel_path": "ISO20022_MDRPART1_FactoringServices_2015_04_24.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 7,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:669c4e77fba64a0eb7af52a56442a7ce",
+      "rel_path": "ISO20022_MDRPart1_ATICA_v5_March2026_v2_1.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 20,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:8fdbbae409bc43faae89e354752e6e2c",
+      "rel_path": "ISO20022_MDRPart1_ATMInterfaceAndManagement_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 10,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:f6f3337c9577467a8ef93bf830391700",
+      "rel_path": "ISO20022_MDRPart1_AccountSwitching_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 7,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:cbceab1c9d464ea09e32d2d28d18476b",
+      "rel_path": "ISO20022_MDRPart1_AuthoritiesFinancialInvestigations_2023_2024_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 6,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:28bf93c45bb648c5a8ed8f576c987c8d",
+      "rel_path": "ISO20022_MDRPart1_BankAccountManagement_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 5,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:c77fb0c8dac64175a2e0fa64f95c74b2",
+      "rel_path": "ISO20022_MDRPart1_BankServicesBilling_2023_2024_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 3,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:d9b1287d89b947a0aff3f9aa7df75881",
+      "rel_path": "ISO20022_MDRPart1_BankToCustomerCashManagement_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 4,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:98022b2f7f964d518467848a1c0bc32a",
+      "rel_path": "ISO20022_MDRPart1_BuyerProtection_v1.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 15,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:70114791b99044028b5304df688df947",
+      "rel_path": "ISO20022_MDRPart1_CAPE_caaa_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 3,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:fbe0dcfa1a0a49019eb7ae09d3cde067",
+      "rel_path": "ISO20022_MDRPart1_CAPE_casp_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 15,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:57d8159dd45a4ab483aad72e30dccda0",
+      "rel_path": "ISO20022_MDRPart1_CAPE_catm_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 5,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:04a6ae6cc86341bb8ff78f79bcef9add",
+      "rel_path": "ISO20022_MDRPart1_CCPSupervisoryReporting_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 18,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:855f0f90ba644c9cbf39d3261f4a127a",
+      "rel_path": "ISO20022_MDRPart1_CSDRBuyInReporting_2024_2025_v2.md",
+      "assessment_status": "NO_PROCESSES_FOUND_AFTER_ASSESSMENT",
+      "process_count": 0,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:38b78fff9799415b95fed895024d0a9f",
+      "rel_path": "ISO20022_MDRPart1_CashDepositOrWithdrawalRequest_v1.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 9,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:394c4a3792d842d2b8d82e9333bb5797",
+      "rel_path": "ISO20022_MDRPart1_CashManagement_2024_2025_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 7,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:f3d54a77cfea490a96e3f75eccbb58dd",
+      "rel_path": "ISO20022_MDRPart1_CentralCounterPartySecuritiesClearing_Maintenance_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 14,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:a39c2d0480de457cab3ba505047adbc5",
+      "rel_path": "ISO20022_MDRPart1_ChargesManagement_2024_2025_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 2,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:4d77ff4706a64ba6aab7c147c763ca2b",
+      "rel_path": "ISO20022_MDRPart1_ChequesManagement_2023_2024_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 3,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:ff39d62821e14706a9803086141a7aed",
+      "rel_path": "ISO20022_MDRPart1_ConsolidatedTapeProviderDataReporting_v1.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 3,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:dccc158a1da6476baadc5569c8a6761f",
+      "rel_path": "ISO20022_MDRPart1_CorporateActions_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 9,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:524f070118f249e3a43de93b2d7d4d34",
+      "rel_path": "ISO20022_MDRPart1_CreditorPaymentActivationRequest_2025_2026_v2_1.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 12,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:99667e20e2e940f2a542ad7e8b0105b6",
+      "rel_path": "ISO20022_MDRPart1_CrossBorderTransactionsCurrencyControlReporting_2023_2024_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 10,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:e7088315992c47d5aea3b9e1101ec284",
+      "rel_path": "ISO20022_MDRPart1_ESAP_Metadata_Reporting_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 6,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:b22b66828d99475aac56a5374c9f8952",
+      "rel_path": "ISO20022_MDRPart1_ExceptionsAndInvestigationsModernisation_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 4,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:a9ccdd9c4937417bafe1c4bb09da5f96",
+      "rel_path": "ISO20022_MDRPart1_ExceptionsAndInvestigations_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 1,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:fd5ce0bbd7b04abe87459df16f23d187",
+      "rel_path": "ISO20022_MDRPart1_FITRR_TradeRepositoryReporting_May2024_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 9,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:715a0bb41efc4d128681c274eca7e467",
+      "rel_path": "ISO20022_MDRPart1_FITRR_TransactionAndFinancialInstrumentsDataReporting_FastTrackMaintenance2025_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 9,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:e717d716b7424f23be32b8991ec8389f",
+      "rel_path": "ISO20022_MDRPart1_FXPostTradeConfirmation_2024_2025_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 6,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:c44c3d095a57419cbb8e58323df8f20a",
+      "rel_path": "ISO20022_MDRPart1_FXPostTradeTradeCapture_2024_2025_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 4,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:522c26f1aceb434d8dcd05c19d1fea47",
+      "rel_path": "ISO20022_MDRPart1_GeneralMeeting_2025_2026_v2.md",
+      "assessment_status": "NO_PROCESSES_FOUND_AFTER_ASSESSMENT",
+      "process_count": 0,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:0eedb380546448adb4eee77896184b70",
+      "rel_path": "ISO20022_MDRPart1_InvestmentFunds_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 15,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:65082fd4deb34725929e59ad7dfb47f5",
+      "rel_path": "ISO20022_MDRPart1_InvoiceTaxReport_v1.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 6,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:6f6e6ae82dd64c1490dbf32c828a5b1e",
+      "rel_path": "ISO20022_MDRPart1_IssuersAgentsCommunication_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 1,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:822d48c488ae4d2cbb0d906f3a9a5b62",
+      "rel_path": "ISO20022_MDRPart1_MMSR_Maintenance_2017_v1.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 6,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:76e01d16ad914a71a2e757f9a4f4779f",
+      "rel_path": "ISO20022_MDRPart1_MarketClaims_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 8,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:e6ebba0df80b4f27bb529c7f18210ddd",
+      "rel_path": "ISO20022_MDRPart1_MultilateralSettlement_2023_2024_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 2,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:d2f2e9ae742345d0bd6c5ade82b49b7c",
+      "rel_path": "ISO20022_MDRPart1_NotificationOfCorrespondence_v1.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 1,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:b5dd4a5da88945f69d4c2a7b261407f3",
+      "rel_path": "ISO20022_MDRPart1_NotificationToReceive_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 4,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:4140f92dfe3f4023b29db7bc4b8049e6",
+      "rel_path": "ISO20022_MDRPart1_Order_Book_Data_Reporting_Aug2023_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 2,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:aca147f0e21847568c492979b6cbe636",
+      "rel_path": "ISO20022_MDRPart1_PaymentTracking_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 10,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:e9e2ec3dda064d6f8f9edc22eb658311",
+      "rel_path": "ISO20022_MDRPart1_PaymentsClearingAndSettlement_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 14,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:2f7f464308ed46d7ba3e4db9c202e136",
+      "rel_path": "ISO20022_MDRPart1_PaymentsInitiation_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 16,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:6192378b1e644f6aa68b0de85cd630d2",
+      "rel_path": "ISO20022_MDRPart1_PaymentsMandates_2023_2024_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 7,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:baba8522778e42b08bf3a98f6c271563",
+      "rel_path": "ISO20022_MDRPart1_PostTradeForeignExchange_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 16,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:3532f071e03b4db0ac61bb1a264a77c1",
+      "rel_path": "ISO20022_MDRPart1_PostTradeMatching_2024_2025_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 7,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:82898e9f2d5f47068f886e778acd30f2",
+      "rel_path": "ISO20022_MDRPart1_RequestToPayService_2023_2024_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 8,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:e83174b89801430daf7ef723ee046bba",
+      "rel_path": "ISO20022_MDRPart1_SSI_v1.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 5,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:2548c537c6824b088363f8efa3ce5548",
+      "rel_path": "ISO20022_MDRPart1_SecuritiesMarketsRegulatoryReporting_SettlementFails_v4.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 2,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:704a7f613ac34b5f9590ad96ba6bdf55",
+      "rel_path": "ISO20022_MDRPart1_SecuritiesMarketsRegulatoryReporting_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 1,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:90baa36c562c4381bc4ba71e126fb303",
+      "rel_path": "ISO20022_MDRPart1_SettlementAndReconciliation_2021_2022.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 10,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:7f3a085f696a40bebcb2af8d281b8e49",
+      "rel_path": "ISO20022_MDRPart1_SettlementAndReconciliation_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 10,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:3f1b06c07c534e8489aed7c827ea77a1",
+      "rel_path": "ISO20022_MDRPart1_ShareholderIdentificationDisclosure_2023_2024_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 1,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:4d2edc2cae084d42b37664a78e00c10a",
+      "rel_path": "ISO20022_MDRPart1_StandAloneRemittanceAdvice_2025_2026_v2.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 5,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:3f28608f9efd465f9b25a1d724b54a69",
+      "rel_path": "ISO20022_MDRPart1_T2_T2S_Consolidation_Calendar_RefData_v3.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 1,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:0417a1bb5eb7466c9476f0f634beec81",
+      "rel_path": "ISO20022_MDRPart1_TransparencyOfHoldings_2016_2017_v3.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 1,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:e9a405ecdd2d4d02b1ce988ffbabe473",
+      "rel_path": "ISO20022_MDRPart1_TripartyCollateralManagement_v1.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 15,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:bf0db253cc304a81a967f9b53c09eeaf",
+      "rel_path": "ISO20022_MUG_ATICA_v5_Feb2026_v2.md",
+      "assessment_status": "NO_PROCESSES_FOUND_AFTER_ASSESSMENT",
+      "process_count": 0,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:6d6080af778e4505969c002c66598931",
+      "rel_path": "ISO20022_SecuritiesFinancingTransactionRegulatoryReporting_MDRPart1_v1.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 3,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:a5627892c49c4faeb2948e42b3976974",
+      "rel_path": "InvoiceFinancingRequest_MDR_Part1_October_2007.md",
+      "assessment_status": "NO_PROCESSES_FOUND_AFTER_ASSESSMENT",
+      "process_count": 0,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:4d9d969f4a8b404997ee482316e932a9",
+      "rel_path": "MDR_Part1_TradeServicesManagement_Maintenance_2014_2015.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 7,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:a11f80173d7c4f82ae76254d787ad864",
+      "rel_path": "Total_Portfolio_Valuation_Statement_Reporting_MRD_Part1_October_2011.md",
+      "assessment_status": "NO_PROCESSES_FOUND_AFTER_ASSESSMENT",
+      "process_count": 0,
+      "diagnostic": null
+    },
+    {
+      "document_id": "mdr:document:v2:16a6c7ecb69546018fa8c6e8e1905a79",
+      "rel_path": "iso20022_mdrpart1_collateralmanagement_2021_2022.md",
+      "assessment_status": "ASSESSED",
+      "process_count": 7,
+      "diagnostic": null
+    }
+  ],
+  "complete": true,
+  "errors": []
+}

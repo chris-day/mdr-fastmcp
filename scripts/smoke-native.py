@@ -15,10 +15,14 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from fastmcp import Client
+import httpx
 
 EXPECTED = {"list_diagrams", "search_diagrams", "get_diagram", "parse_diagram",
             "validate_diagram", "get_original_diagram", "compare_diagram_narrative",
-            "get_diagram_provenance", "get_inventory_summary", "resolve_section"}
+            "get_diagram_provenance", "get_inventory_summary", "resolve_section",
+            "list_business_processes", "search_business_processes", "get_business_process",
+            "get_business_process_hierarchy", "get_business_process_activities",
+            "get_business_process_transactions", "get_business_process_inventory_summary"}
 
 
 async def run(url: str) -> dict:
@@ -45,6 +49,31 @@ async def run(url: str) -> dict:
         provenance = (await client.call_tool("get_diagram_provenance", {"diagram_id": diagram_id})).data
         section = (await client.call_tool("resolve_section", {"section_id": item["section_id"]})).data
         searched = (await client.call_tool("search_diagrams", {"query": "@startuml", "limit": 1})).data
+        process_summary = (await client.call_tool("get_business_process_inventory_summary", {})).data
+        process_page = (await client.call_tool("list_business_processes", {"limit": 1})).data
+        process_id = process_page["items"][0]["business_process_id"]
+        process = (await client.call_tool("get_business_process", {"business_process_id": process_id})).data
+        process_search = (await client.call_tool("search_business_processes", {"query": process["name"], "limit": 1})).data
+        hierarchy = (await client.call_tool("get_business_process_hierarchy", {"business_process_id": process_id})).data
+        activities = (await client.call_tool("get_business_process_activities", {"business_process_id": process_id})).data
+        transactions = (await client.call_tool("get_business_process_transactions", {"business_process_id": process_id})).data
+        if (process_summary["snapshot_id"] != summary["snapshot_id"] or
+                process["business_process_id"] != process_id or not process_search["items"] or
+                hierarchy["business_process_id"] != process_id or
+                activities["business_process_id"] != process_id or
+                transactions["business_process_id"] != process_id):
+            raise RuntimeError("Business Process native responses disagree")
+        citation_checked = False
+        if urlsplit(process["citation_url"]).netloc == urlsplit(url).netloc:
+            async with httpx.AsyncClient(timeout=10) as http:
+                cited_process = await http.get(process["citation_url"])
+                cited_diagram = await http.get(f"{urlsplit(url).scheme}://{urlsplit(url).netloc}/diagram/{diagram_id}")
+            if (cited_process.status_code != 200 or
+                    cited_process.json()["business_process_id"] != process_id or
+                    cited_diagram.status_code != 200 or
+                    cited_diagram.text != fetched["raw_plantuml"]):
+                raise RuntimeError("Process or diagram citation route mismatch")
+            citation_checked = True
         if fetched["plantuml_sha256"] != compared["raw_plantuml_sha256"]:
             raise RuntimeError("Raw diagram checksum mismatch")
         return {"timestamp_utc": datetime.now(timezone.utc).isoformat(), "endpoint": "local HTTP MCP",
@@ -57,6 +86,9 @@ async def run(url: str) -> dict:
                 "sample_provenance_snapshot_matches": provenance["snapshot_id"] == summary["snapshot_id"],
                 "sample_section_resolved": section["section_id"] == item["section_id"],
                 "search_total": searched["total"], "pagination_distinct": True,
+                "total_process_occurrences": process_summary["total_process_occurrences"],
+                "sample_process_id": process_id,
+                "local_citation_routes_checked": citation_checked,
                 "status": "PASS"}
 
 

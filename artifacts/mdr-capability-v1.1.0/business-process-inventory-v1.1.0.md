@@ -1,0 +1,73 @@
+# MDR Business Process inventory v1.1.0
+
+Snapshot: `b704c66551ccc1ef34db5f9cc4e8f8ee912c869a4300a6ed5423f849393edbb4`
+
+Documents: 65; process occurrences: 425; edges: 41
+
+| Document | Assessment | Processes |
+|---|---|---:|
+| Guarantees_Final_MDR_Part1_March2013.md | ASSESSED | 5 |
+| ISO20022_MDR1_Benchmark_Reporting_v1.md | ASSESSED | 3 |
+| ISO20022_MDRPART1_FactoringServices_2015_04_24.md | ASSESSED | 7 |
+| ISO20022_MDRPart1_ATICA_v5_March2026_v2_1.md | ASSESSED | 20 |
+| ISO20022_MDRPart1_ATMInterfaceAndManagement_2025_2026_v2.md | ASSESSED | 10 |
+| ISO20022_MDRPart1_AccountSwitching_2025_2026_v2.md | ASSESSED | 7 |
+| ISO20022_MDRPart1_AuthoritiesFinancialInvestigations_2023_2024_v2.md | ASSESSED | 6 |
+| ISO20022_MDRPart1_BankAccountManagement_2025_2026_v2.md | ASSESSED | 5 |
+| ISO20022_MDRPart1_BankServicesBilling_2023_2024_v2.md | ASSESSED | 3 |
+| ISO20022_MDRPart1_BankToCustomerCashManagement_2025_2026_v2.md | ASSESSED | 4 |
+| ISO20022_MDRPart1_BuyerProtection_v1.md | ASSESSED | 15 |
+| ISO20022_MDRPart1_CAPE_caaa_2025_2026_v2.md | ASSESSED | 3 |
+| ISO20022_MDRPart1_CAPE_casp_2025_2026_v2.md | ASSESSED | 15 |
+| ISO20022_MDRPart1_CAPE_catm_2025_2026_v2.md | ASSESSED | 5 |
+| ISO20022_MDRPart1_CCPSupervisoryReporting_2025_2026_v2.md | ASSESSED | 18 |
+| ISO20022_MDRPart1_CSDRBuyInReporting_2024_2025_v2.md | NO_PROCESSES_FOUND_AFTER_ASSESSMENT | 0 |
+| ISO20022_MDRPart1_CashDepositOrWithdrawalRequest_v1.md | ASSESSED | 9 |
+| ISO20022_MDRPart1_CashManagement_2024_2025_v2.md | ASSESSED | 7 |
+| ISO20022_MDRPart1_CentralCounterPartySecuritiesClearing_Maintenance_2025_2026_v2.md | ASSESSED | 14 |
+| ISO20022_MDRPart1_ChargesManagement_2024_2025_v2.md | ASSESSED | 2 |
+| ISO20022_MDRPart1_ChequesManagement_2023_2024_v2.md | ASSESSED | 3 |
+| ISO20022_MDRPart1_ConsolidatedTapeProviderDataReporting_v1.md | ASSESSED | 3 |
+| ISO20022_MDRPart1_CorporateActions_2025_2026_v2.md | ASSESSED | 9 |
+| ISO20022_MDRPart1_CreditorPaymentActivationRequest_2025_2026_v2_1.md | ASSESSED | 12 |
+| ISO20022_MDRPart1_CrossBorderTransactionsCurrencyControlReporting_2023_2024_v2.md | ASSESSED | 10 |
+| ISO20022_MDRPart1_ESAP_Metadata_Reporting_v2.md | ASSESSED | 6 |
+| ISO20022_MDRPart1_ExceptionsAndInvestigationsModernisation_2025_2026_v2.md | ASSESSED | 4 |
+| ISO20022_MDRPart1_ExceptionsAndInvestigations_2025_2026_v2.md | ASSESSED | 1 |
+| ISO20022_MDRPart1_FITRR_TradeRepositoryReporting_May2024_v2.md | ASSESSED | 9 |
+| ISO20022_MDRPart1_FITRR_TransactionAndFinancialInstrumentsDataReporting_FastTrackMaintenance2025_v2.md | ASSESSED | 9 |
+| ISO20022_MDRPart1_FXPostTradeConfirmation_2024_2025_v2.md | ASSESSED | 6 |
+| ISO20022_MDRPart1_FXPostTradeTradeCapture_2024_2025_v2.md | ASSESSED | 4 |
+| ISO20022_MDRPart1_GeneralMeeting_2025_2026_v2.md | NO_PROCESSES_FOUND_AFTER_ASSESSMENT | 0 |
+| ISO20022_MDRPart1_InvestmentFunds_2025_2026_v2.md | ASSESSED | 15 |
+| ISO20022_MDRPart1_InvoiceTaxReport_v1.md | ASSESSED | 6 |
+| ISO20022_MDRPart1_IssuersAgentsCommunication_2025_2026_v2.md | ASSESSED | 1 |
+| ISO20022_MDRPart1_MMSR_Maintenance_2017_v1.md | ASSESSED | 6 |
+| ISO20022_MDRPart1_MarketClaims_2025_2026_v2.md | ASSESSED | 8 |
+| ISO20022_MDRPart1_MultilateralSettlement_2023_2024_v2.md | ASSESSED | 2 |
+| ISO20022_MDRPart1_NotificationOfCorrespondence_v1.md | ASSESSED | 1 |
+| ISO20022_MDRPart1_NotificationToReceive_2025_2026_v2.md | ASSESSED | 4 |
+| ISO20022_MDRPart1_Order_Book_Data_Reporting_Aug2023_v2.md | ASSESSED | 2 |
+| ISO20022_MDRPart1_PaymentTracking_2025_2026_v2.md | ASSESSED | 10 |
+| ISO20022_MDRPart1_PaymentsClearingAndSettlement_2025_2026_v2.md | ASSESSED | 14 |
+| ISO20022_MDRPart1_PaymentsInitiation_2025_2026_v2.md | ASSESSED | 16 |
+| ISO20022_MDRPart1_PaymentsMandates_2023_2024_v2.md | ASSESSED | 7 |
+| ISO20022_MDRPart1_PostTradeForeignExchange_2025_2026_v2.md | ASSESSED | 16 |
+| ISO20022_MDRPart1_PostTradeMatching_2024_2025_v2.md | ASSESSED | 7 |
+| ISO20022_MDRPart1_RequestToPayService_2023_2024_v2.md | ASSESSED | 8 |
+| ISO20022_MDRPart1_SSI_v1.md | ASSESSED | 5 |
+| ISO20022_MDRPart1_SecuritiesMarketsRegulatoryReporting_SettlementFails_v4.md | ASSESSED | 2 |
+| ISO20022_MDRPart1_SecuritiesMarketsRegulatoryReporting_v2.md | ASSESSED | 1 |
+| ISO20022_MDRPart1_SettlementAndReconciliation_2021_2022.md | ASSESSED | 10 |
+| ISO20022_MDRPart1_SettlementAndReconciliation_2025_2026_v2.md | ASSESSED | 10 |
+| ISO20022_MDRPart1_ShareholderIdentificationDisclosure_2023_2024_v2.md | ASSESSED | 1 |
+| ISO20022_MDRPart1_StandAloneRemittanceAdvice_2025_2026_v2.md | ASSESSED | 5 |
+| ISO20022_MDRPart1_T2_T2S_Consolidation_Calendar_RefData_v3.md | ASSESSED | 1 |
+| ISO20022_MDRPart1_TransparencyOfHoldings_2016_2017_v3.md | ASSESSED | 1 |
+| ISO20022_MDRPart1_TripartyCollateralManagement_v1.md | ASSESSED | 15 |
+| ISO20022_MUG_ATICA_v5_Feb2026_v2.md | NO_PROCESSES_FOUND_AFTER_ASSESSMENT | 0 |
+| ISO20022_SecuritiesFinancingTransactionRegulatoryReporting_MDRPart1_v1.md | ASSESSED | 3 |
+| InvoiceFinancingRequest_MDR_Part1_October_2007.md | NO_PROCESSES_FOUND_AFTER_ASSESSMENT | 0 |
+| MDR_Part1_TradeServicesManagement_Maintenance_2014_2015.md | ASSESSED | 7 |
+| Total_Portfolio_Valuation_Statement_Reporting_MRD_Part1_October_2011.md | NO_PROCESSES_FOUND_AFTER_ASSESSMENT | 0 |
+| iso20022_mdrpart1_collateralmanagement_2021_2022.md | ASSESSED | 7 |

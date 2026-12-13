@@ -10,5 +10,6 @@ nav = [
   { "DOCX Conversion" = "docx-conversion.md" },
   { "Configuration" = "configuration.md" },
   { "Tools Reference" = "tools-reference.md" },
+  { "MDR capability 1.1.0" = "mdr-capability-release-v1.1.0.md" },
   { "FTS5 Search Guide" = "search-guide.md" },
 ]

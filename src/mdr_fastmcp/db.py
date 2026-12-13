@@ -70,6 +70,28 @@ def _create_schema(conn: sqlite3.Connection) -> None:
             generation INTEGER NOT NULL, extraction_version TEXT NOT NULL
         );
         CREATE TABLE IF NOT EXISTS row_sequence (singleton INTEGER PRIMARY KEY CHECK(singleton=1), last_id INTEGER NOT NULL);
+        CREATE TABLE IF NOT EXISTS mdr_processes (
+            business_process_id TEXT PRIMARY KEY, process_revision TEXT NOT NULL,
+            document_id TEXT NOT NULL, section_id TEXT NOT NULL, rel_path TEXT NOT NULL,
+            source_name TEXT NOT NULL, name TEXT NOT NULL, classification TEXT NOT NULL,
+            classification_status TEXT NOT NULL, scope_status TEXT NOT NULL,
+            record_json TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS process_document ON mdr_processes(document_id, rel_path);
+        CREATE TABLE IF NOT EXISTS mdr_process_edges (
+            edge_id TEXT PRIMARY KEY, rel_path TEXT NOT NULL,
+            source_id TEXT NOT NULL, target_id TEXT NOT NULL, edge_json TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS mdr_process_documents (
+            document_id TEXT PRIMARY KEY, rel_path TEXT NOT NULL, assessment_status TEXT NOT NULL,
+            diagnostic TEXT
+        );
+        CREATE TABLE IF NOT EXISTS mdr_diagram_assessments (
+            diagram_id TEXT NOT NULL, diagram_revision TEXT NOT NULL,
+            validator_version TEXT NOT NULL, policy_version TEXT NOT NULL,
+            syntax_status TEXT NOT NULL, diagnostics_json TEXT NOT NULL,
+            PRIMARY KEY(diagram_id, diagram_revision, validator_version, policy_version)
+        );
         CREATE TABLE IF NOT EXISTS mdr_sections (
             id INTEGER PRIMARY KEY,
             rel_path TEXT NOT NULL,
@@ -104,4 +126,7 @@ def _create_schema(conn: sqlite3.Connection) -> None:
     if "mdr_fts" not in existing or not required_triggers.issubset(triggers):
         if conn.execute("SELECT 1 FROM mdr_sections LIMIT 1").fetchone():
             conn.execute("INSERT INTO mdr_fts(mdr_fts) VALUES ('rebuild')")
+    document_columns = {row[1] for row in conn.execute("PRAGMA table_info(mdr_documents)")}
+    if "metadata_json" not in document_columns:
+        conn.execute("ALTER TABLE mdr_documents ADD COLUMN metadata_json TEXT")
     conn.commit()

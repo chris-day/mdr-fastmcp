@@ -1,0 +1,16 @@
+{
+  "contract_version": "1.1.0",
+  "software_version": "1.1.0",
+  "upstream": "mdr-fastmcp",
+  "compatible_native_api_range": ">=1.0.0,<2.0.0",
+  "expected_proxy_prefix": "mdr_",
+  "new_read_tools": ["list_business_processes", "search_business_processes", "get_business_process", "get_business_process_hierarchy", "get_business_process_activities", "get_business_process_transactions", "get_business_process_inventory_summary"],
+  "retained_read_tools": ["list_mdrs", "search_mdr", "read_section", "read_mdr", "list_diagrams", "search_diagrams", "get_diagram", "parse_diagram", "validate_diagram", "get_original_diagram", "compare_diagram_narrative", "get_diagram_provenance", "get_inventory_summary", "resolve_section"],
+  "persistent_identity_prefix": "mdr:businessprocess:v2:",
+  "process_search_retrieval": "get_business_process by business_process_id; absolute citation URL /process/{encoded-id}",
+  "required_forwarding": ["business_process_id", "process_revision", "snapshot_id", "publication_release", "business_domain", "scope_status", "classification_status", "evidence", "complete", "errors"],
+  "publication_release_rule": "value is a maintenance cycle or date with status SOURCE_DOCUMENTED, CANDIDATE, CONFLICTING, or UNKNOWN; never infer release equivalence from value alone",
+  "diagram_validation_rule": "persisted offline assessments are keyed by diagram ID, revision, validator and policy; sampled read-only validation does not mutate coverage",
+  "original_asset_rule": "UNAVAILABLE remains distinct from syntax and fidelity statuses",
+  "admin_surface": "No consumer reindex or validation-import route; local CLI only"
+}
