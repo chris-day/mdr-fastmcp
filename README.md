@@ -49,3 +49,13 @@ The Cash Deposit and Cash Withdrawal role illustrations in the Cash Deposit or W
 See [DOCX conversion](docs/docx-conversion.md) for the image-type inventory of the known MDR documents and the server indexing step.
 
 TLS encrypts connections; it does not restrict who can call MCP tools. Restrict the endpoint to trusted clients or put it behind an authentication gateway before exposing it publicly.
+
+## Optional systemd integration
+
+Use `Type=notify` and `NotifyAccess=main` with the foreground server command.
+Allow enough `TimeoutStartSec` for a cold start. Startup phases appear in
+`systemctl --user status mcp-mdr.service`. Readiness follows ASGI startup
+and listener binding. Shutdown reports draining before Uvicorn closes
+connections.
+Use `journalctl --user -u mcp-mdr.service -f` for logs.
+Without `NOTIFY_SOCKET` the normal standalone launch path is unchanged.

@@ -23,6 +23,7 @@ from pydantic import Field
 from starlette.requests import Request
 from starlette.responses import PlainTextResponse, Response
 
+from . import service
 from .config import AppConfig, load_config
 from .db import open_db
 from .indexer import sync_directory
@@ -60,6 +61,7 @@ class StartupProgress:
     def report(self, message: str) -> None:
         with self.lock:
             self.phase = message
+            service.notify(message)
             print(f"[startup +{time.monotonic() - self.started:.0f}s] {message}", file=sys.stderr, flush=True)
 
     def _heartbeat(self) -> None:
@@ -495,7 +497,8 @@ def main() -> int:
                 "ssl_certfile": str(cfg.server.tls.certfile),
                 "ssl_keyfile": str(cfg.server.tls.keyfile),
             }
-        uvicorn.run(app, host=cfg.server.host, port=cfg.server.port,
+        service.run(app, status=f"Serving MCP, indexed files={total_files}",
+                    host=cfg.server.host, port=cfg.server.port,
                     log_config=uvicorn_log_config(cfg.server.service_name), **ssl_args)
     except KeyboardInterrupt:
         print("Interrupted; MCP server stopped.", file=sys.stderr, flush=True)
