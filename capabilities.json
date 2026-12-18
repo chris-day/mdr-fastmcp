@@ -1,0 +1,191 @@
+[
+  {
+    "id": "urn:uuid:542ed800-0c25-40e1-baf1-b0e4764c476c",
+    "owner": "mdr",
+    "native": "compare_diagram_narrative",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:6ef988d8-454b-41d2-93b6-9b98e1d3f606",
+    "owner": "mdr",
+    "native": "get_business_process",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:d8042ef7-d4c8-4486-b0b1-612ac6a3e982",
+    "owner": "mdr",
+    "native": "get_business_process_activities",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:850af37e-d772-4990-9499-4121160a4966",
+    "owner": "mdr",
+    "native": "get_business_process_hierarchy",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:c2133379-b20a-4788-a83f-7cb88fc88a0a",
+    "owner": "mdr",
+    "native": "get_business_process_inventory_summary",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:077c2ec7-ce1d-47ec-b538-3b96cf5441fb",
+    "owner": "mdr",
+    "native": "get_business_process_transactions",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:da339d2f-b8cb-41a8-bb39-02a39492330e",
+    "owner": "mdr",
+    "native": "get_diagram",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:43f20522-1414-4f78-9388-40bc02a70ff9",
+    "owner": "mdr",
+    "native": "get_diagram_provenance",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:195b17f1-31af-4524-b9f1-dcaacdc0d757",
+    "owner": "mdr",
+    "native": "get_inventory_summary",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:a30d2111-f88f-4a29-8a48-d9cc8b6a24e5",
+    "owner": "mdr",
+    "native": "get_original_diagram",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:01559c01-7694-4977-a2ad-52e7e28e3371",
+    "owner": "mdr",
+    "native": "list_business_processes",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:bc28f75a-a2a3-45b1-8692-9561716c9e98",
+    "owner": "mdr",
+    "native": "list_diagrams",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:706331a3-ffa2-4680-810a-7ef781d51456",
+    "owner": "mdr",
+    "native": "list_mdrs",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:7d40109e-3e45-43d9-8608-fa922b521b3c",
+    "owner": "mdr",
+    "native": "parse_diagram",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:aed242d3-64fa-4e3a-8a1d-f2caf1b1fe12",
+    "owner": "mdr",
+    "native": "read_mdr",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:bcc78ee6-4ae6-4dc4-b50b-4804226f28dc",
+    "owner": "mdr",
+    "native": "read_section",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:3fe13810-e281-4372-b61e-a57b236c86e6",
+    "owner": "mdr",
+    "native": "resolve_section",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:ada45f7c-e7e0-4f91-a03a-5a786e631891",
+    "owner": "mdr",
+    "native": "search_business_processes",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:f46f6d44-dec1-4341-8d12-e2f900eaec93",
+    "owner": "mdr",
+    "native": "search_diagrams",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:3105b8ad-3ad7-4c3a-b168-7aa7807d6d25",
+    "owner": "mdr",
+    "native": "search_mdr",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  },
+  {
+    "id": "urn:uuid:3d8e134e-ddc5-4a1f-a8f7-e14869f57740",
+    "owner": "mdr",
+    "native": "validate_diagram",
+    "authority": "documentary",
+    "version": "2.0.0",
+    "dependencies": [],
+    "exposure": "public"
+  }
+]

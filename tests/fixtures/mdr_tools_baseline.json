@@ -1,0 +1,1086 @@
+[
+  {
+    "description": "List indexed MDR files, optionally filtered by first directory name.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "business_area": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "list_mdrs",
+    "output_schema": {
+      "properties": {
+        "result": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "type": "object",
+      "x-fastmcp-wrap-result": true
+    },
+    "title": "List Mdrs"
+  },
+  {
+    "description": "Search MDR sections using SQLite FTS5 syntax, with optional exact message ID.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "msg_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "query": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "search_mdr",
+    "output_schema": {
+      "properties": {
+        "result": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "type": "object",
+      "x-fastmcp-wrap-result": true
+    },
+    "title": "Search Mdr"
+  },
+  {
+    "description": "Read a complete indexed Markdown section by its current section ID.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "section_id": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "section_id"
+      ],
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "read_section",
+    "output_schema": {
+      "properties": {
+        "result": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "type": "object",
+      "x-fastmcp-wrap-result": true
+    },
+    "title": "Read Section"
+  },
+  {
+    "description": "Read a complete Markdown MDR file within the configured allowed roots.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "rel_path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "rel_path"
+      ],
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "read_mdr",
+    "output_schema": {
+      "properties": {
+        "result": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "type": "object",
+      "x-fastmcp-wrap-result": true
+    },
+    "title": "Read Mdr"
+  },
+  {
+    "description": "List indexed PlantUML evidence with stable IDs and snapshot-bound cursor pagination (limit 1–200).",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "diagram_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "default": 50,
+          "maximum": 200,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "section_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "snapshot_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "list_diagrams",
+    "output_schema": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "title": "List Diagrams"
+  },
+  {
+    "description": "Search raw indexed PlantUML and optionally filter extracted participants or messages.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "diagram_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "default": 50,
+          "maximum": 200,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "participant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "query": {
+          "type": "string"
+        },
+        "snapshot_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "search_diagrams",
+    "output_schema": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "title": "Search Diagrams"
+  },
+  {
+    "description": "Return a diagram's exact raw PlantUML and documentary source locator.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "diagram_id": {
+          "type": "string"
+        },
+        "diagram_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "diagram_id"
+      ],
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "get_diagram",
+    "output_schema": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "title": "Get Diagram"
+  },
+  {
+    "description": "Return a conservative typed parse with unsupported constructs marked partial.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "diagram_id": {
+          "type": "string"
+        },
+        "diagram_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "diagram_id"
+      ],
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "parse_diagram",
+    "output_schema": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "title": "Parse Diagram"
+  },
+  {
+    "description": "Check indexed PlantUML syntax with pinned local sandboxed renderer; fidelity remains unassessed.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "diagram_id": {
+          "type": "string"
+        },
+        "diagram_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "diagram_id"
+      ],
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "validate_diagram",
+    "output_schema": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "title": "Validate Diagram"
+  },
+  {
+    "description": "Report original image availability; source DOCX assets are not retained in this index.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "diagram_id": {
+          "type": "string"
+        },
+        "diagram_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "diagram_id"
+      ],
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "get_original_diagram",
+    "output_schema": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "title": "Get Original Diagram"
+  },
+  {
+    "description": "Compare local diagram labels with same-section narrative; findings are lexical and not fidelity claims.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "diagram_id": {
+          "type": "string"
+        },
+        "diagram_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "diagram_id"
+      ],
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "compare_diagram_narrative",
+    "output_schema": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "title": "Compare Diagram Narrative"
+  },
+  {
+    "description": "Return source-local extraction lineage and separate publication, index and content revisions.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "diagram_id": {
+          "type": "string"
+        },
+        "diagram_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "diagram_id"
+      ],
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "get_diagram_provenance",
+    "output_schema": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "title": "Get Diagram Provenance"
+  },
+  {
+    "description": "Count all indexed documents, including zero-diagram documents, and diagram statuses.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "snapshot_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "get_inventory_summary",
+    "output_schema": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "title": "Get Inventory Summary"
+  },
+  {
+    "description": "List persistent MDR process occurrences with snapshot-bound cursor pagination.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "anyOf": [
+            {
+              "enum": [
+                "BUSINESS_PROCESS",
+                "PROCESS_GROUP",
+                "BUSINESS_ACTIVITY",
+                "BUSINESS_TRANSACTION",
+                "SCENARIO",
+                "USE_CASE_UNCLASSIFIED",
+                "OTHER",
+                "UNKNOWN"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "default": 50,
+          "maximum": 200,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "enum": [
+                "IN_SCOPE",
+                "OUT_OF_SCOPE",
+                "CONTEXT_ONLY",
+                "MIXED",
+                "UNKNOWN"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "snapshot_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "list_business_processes",
+    "output_schema": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "title": "List Business Processes"
+  },
+  {
+    "description": "Search source labels, normalised labels and scoped definition assertions.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "anyOf": [
+            {
+              "enum": [
+                "BUSINESS_PROCESS",
+                "PROCESS_GROUP",
+                "BUSINESS_ACTIVITY",
+                "BUSINESS_TRANSACTION",
+                "SCENARIO",
+                "USE_CASE_UNCLASSIFIED",
+                "OTHER",
+                "UNKNOWN"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "default": 50,
+          "maximum": 200,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "enum": [
+                "IN_SCOPE",
+                "OUT_OF_SCOPE",
+                "CONTEXT_ONLY",
+                "MIXED",
+                "UNKNOWN"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "snapshot_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "search_business_processes",
+    "output_schema": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "title": "Search Business Processes"
+  },
+  {
+    "description": "Read an exact persistent MDR process occurrence and its documentary evidence.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "business_process_id": {
+          "type": "string"
+        },
+        "process_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "business_process_id"
+      ],
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "get_business_process",
+    "output_schema": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "title": "Get Business Process"
+  },
+  {
+    "description": "Traverse source-local typed process relations with cycle and result bounds.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "business_process_id": {
+          "type": "string"
+        },
+        "depth": {
+          "default": 2,
+          "maximum": 10,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "direction": {
+          "default": "both",
+          "enum": [
+            "both",
+            "in",
+            "out"
+          ],
+          "type": "string"
+        },
+        "limit": {
+          "default": 100,
+          "maximum": 500,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "business_process_id"
+      ],
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "get_business_process_hierarchy",
+    "output_schema": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "title": "Get Business Process Hierarchy"
+  },
+  {
+    "description": "List explicitly associated documentary activity headings and their evidence.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "business_process_id": {
+          "type": "string"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "default": 50,
+          "maximum": 200,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "business_process_id"
+      ],
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "get_business_process_activities",
+    "output_schema": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "title": "Get Business Process Activities"
+  },
+  {
+    "description": "List explicitly associated documentary transaction headings and their evidence.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "business_process_id": {
+          "type": "string"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "default": 50,
+          "maximum": 200,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "business_process_id"
+      ],
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "get_business_process_transactions",
+    "output_schema": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "title": "Get Business Process Transactions"
+  },
+  {
+    "description": "Count process occurrences and assessed documents, including zero-process documents.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "snapshot_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "get_business_process_inventory_summary",
+    "output_schema": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "title": "Get Business Process Inventory Summary"
+  },
+  {
+    "description": "Resolve a persistent section identity; stale identities fail explicitly.",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "section_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "section_id"
+      ],
+      "type": "object"
+    },
+    "meta": {
+      "fastmcp": {
+        "tags": []
+      }
+    },
+    "name": "resolve_section",
+    "output_schema": {
+      "additionalProperties": true,
+      "type": "object"
+    },
+    "title": "Resolve Section"
+  }
+]

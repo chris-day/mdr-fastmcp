@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^urn:uuid:[0-9a-f-]{36}$"
+    },
+    "owner": {
+      "enum": [
+        "mdr",
+        "ecore",
+        "plantuml",
+        "proxy"
+      ]
+    },
+    "authority": {
+      "enum": [
+        "documentary",
+        "repository",
+        "utility",
+        "derived",
+        "operational"
+      ]
+    },
+    "native": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "version": {
+      "const": "2.0.0"
+    },
+    "dependencies": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "mdr",
+          "ecore"
+        ]
+      }
+    },
+    "exposure": {
+      "enum": [
+        "public",
+        "internal"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "owner",
+    "authority",
+    "native",
+    "version",
+    "dependencies",
+    "exposure"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "owner": {
+            "const": "mdr"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "authority": {
+            "const": "documentary"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "owner": {
+            "const": "ecore"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "authority": {
+            "const": "repository"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "owner": {
+            "const": "plantuml"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "authority": {
+            "const": "utility"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "owner": {
+            "const": "proxy"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "authority": {
+            "enum": [
+              "derived",
+              "operational"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

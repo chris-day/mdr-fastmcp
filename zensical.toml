@@ -11,5 +11,6 @@ nav = [
   { "Configuration" = "configuration.md" },
   { "Tools Reference" = "tools-reference.md" },
   { "MDR capability 1.1.0" = "mdr-capability-release-v1.1.0.md" },
+  { "Capability metadata 2.0.0" = "capability-contract-v2.0.0.md" },
   { "FTS5 Search Guide" = "search-guide.md" },
 ]
